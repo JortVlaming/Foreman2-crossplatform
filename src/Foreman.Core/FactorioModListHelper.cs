@@ -27,6 +27,7 @@ namespace Foreman {
             }
 
             try {
+                Directory.CreateDirectory(modsPath);
                 Utf8File.WriteAllText(modListPath, PresetJson.WriteIndented(modlist));
             } catch (Exception ex) {
                 ErrorLogging.LogException(ex, string.Format(CultureInfo.InvariantCulture, "Failed to update mod-list.json at {0}", modListPath));

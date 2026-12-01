@@ -87,13 +87,14 @@ namespace Foreman.DataCaching {
                             continue; //folder
 
                         var brokenPath = new LinkedList<string>();
-                        string filePath = zentity.FullName;
+                        string filePath = zentity.FullName.Replace('\\', '/'); //some zips are packed with '\' separators
                         while (!string.IsNullOrEmpty(filePath) && Path.GetFileName(filePath) is string fileName && Path.GetDirectoryName(filePath) is string dirName) {
                             brokenPath.AddFirst(fileName);
                             filePath = dirName;
                         }
                         brokenPath.First?.Value = "__" + mod.Key.ToLowerInvariant() + "__";
-                        archiveFileLinks?.Add(Path.Combine([.. brokenPath]).ToLowerInvariant(), zentity);
+                        //keys use '\' like the lookups in LoadImageFromMod (Path.Combine would use '/' on Linux)
+                        archiveFileLinks?.TryAdd(string.Join('\\', brokenPath).ToLowerInvariant(), zentity);
                     }
                 }
             }
