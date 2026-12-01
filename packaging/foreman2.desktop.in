@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Foreman 2
+GenericName=Factorio Production Planner
+Comment=Factorio production flowchart planner (native Linux build)
+Exec="@APPDIR@/Foreman" %f
+Path=@APPDIR@
+Icon=foreman2
+Terminal=false
+Categories=Game;StrategyGame;Utility;
+MimeType=application/x-foreman-graph;
+StartupWMClass=Foreman
+Keywords=factorio;planner;production;calculator;

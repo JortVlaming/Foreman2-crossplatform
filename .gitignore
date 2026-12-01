@@ -4,3 +4,4 @@ obj/
 errorlog.txt
 /dist/
 /err.txt
+.claude/

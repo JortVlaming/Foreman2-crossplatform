@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!-- Based on upstream Foreman2 v2.4.0 -->
+    <Version>2.4.0</Version>
+    <InformationalVersion>2.4.0-linux</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Authors>Daniel Kote; Nick Powell; Linux port contributors</Authors>
+    <Copyright>Copyright ©2021 Daniel Kote; ©2014 Nick Powell</Copyright>
+  </PropertyGroup>
+</Project>

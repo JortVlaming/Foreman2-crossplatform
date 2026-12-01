@@ -164,7 +164,7 @@ namespace Foreman {
 
         private void MainForm_Load(object? sender, EventArgs e) {
             WinForms.Clipboard.Instance = GetTopLevel(this)?.Clipboard;
-            VersionLabel.Text = AppVersion.Display + " (Linux)";
+            VersionLabel.Text = AppVersion.Display;
 
             if (!Enum.IsDefined(typeof(ProductionGraph.RateUnit), Properties.Settings.Default.DefaultRateUnit))
                 Properties.Settings.Default.DefaultRateUnit = (int)ProductionGraph.RateUnit.Per1Sec;
