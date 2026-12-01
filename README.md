@@ -40,7 +40,9 @@ Re-running `install.sh` updates the program files only. It never deletes importe
 ## Importing presets for modded games
 
 *Settings → Import Preset* runs your Linux Factorio install headlessly with the bundled export mod, the same way the Windows version does.
-Steam (native and Flatpak) installs and standalone tarball installs are supported.
+Steam (native, Flatpak, Snap) and standalone tarball installs are detected. Each run happens in a temporary sandbox, so your `~/.factorio` mods and settings are never modified.
+
+**Known limitation:** the bundled export mod (inherited from upstream) targets Factorio **2.0**. On Factorio **2.1** the export stops partway with Lua errors (renamed prototype fields such as `category` → `categories`), and Foreman shows a clear message instead. The bundled Vanilla and Space Age presets work regardless.
 
 ## Tests
 
