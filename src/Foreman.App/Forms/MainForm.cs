@@ -392,7 +392,7 @@ namespace Foreman {
 
         //---------------------------------------------------------Settings/export/additem/addrecipe
 
-        private async Task SettingsButton_Click() {
+        internal async Task SettingsButton_Click() {
             if (GraphViewer.DCache is not DataCache cache) {
                 UserMessages.Show("No preset data is loaded. Load a preset before opening settings.");
                 return;
