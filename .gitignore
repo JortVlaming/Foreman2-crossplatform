@@ -1,0 +1,6 @@
+bin/
+obj/
+*.user
+errorlog.txt
+/dist/
+/err.txt

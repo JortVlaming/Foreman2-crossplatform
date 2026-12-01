@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Foreman</RootNamespace>
+    <AssemblyName>Foreman</AssemblyName>
+    <Nullable>enable</Nullable>
+    <LangVersion>preview</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+    <ApplicationIcon>../../assets/Foreman2.ico</ApplicationIcon>
+    <NoWarn>$(NoWarn);CA1416;CS1591;CS0618;AVLN3001</NoWarn>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <Version>2.0.0-linux</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.9" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.9" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.9" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.9" />
+    <PackageReference Include="Avalonia.Skia" Version="11.3.9" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.3.9" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Foreman.Core/Foreman.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../assets/Presets/**" Link="Presets/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../assets/Graphics/**" Link="Graphics/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../assets/Mods/**" Link="Mods/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../assets/baseCustom.json;../../assets/Licences.txt" CopyToOutputDirectory="PreserveNewest" />
+    <AvaloniaResource Include="../../assets/Foreman2.ico" Link="Assets/Foreman2.ico" />
+  </ItemGroup>
+</Project>
