@@ -97,6 +97,8 @@ namespace Foreman.WinForms {
         }
 
         public static DialogResult Show(string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon) {
+            if (!Avalonia.Threading.Dispatcher.UIThread.CheckAccess()) //called from worker threads (e.g. preset import) - windows must be created on the UI thread
+                return Avalonia.Threading.Dispatcher.UIThread.Invoke(() => Show(text, caption, buttons, icon));
             var w = new MessageBoxWindow(text, caption, buttons, icon);
             DialogResult r = w.ShowModal();
             if (r == DialogResult.Cancel && buttons is MessageBoxButtons.YesNo) r = DialogResult.No;
