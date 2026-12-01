@@ -1,0 +1,2818 @@
+{
+ "foreman_export_version": 2,
+ "difficulty": [
+  0,
+  0
+ ],
+ "mods": [
+  {
+   "name": "core",
+   "version": "1.0"
+  },
+  {
+   "name": "base",
+   "version": "2.1.25"
+  },
+  {
+   "name": "elevated-rails",
+   "version": "2.1.25"
+  },
+  {
+   "name": "recycler",
+   "version": "2.1.25"
+  },
+  {
+   "name": "quality",
+   "version": "2.1.25"
+  },
+  {
+   "name": "space-age",
+   "version": "2.1.25"
+  }
+ ],
+ "qualities": [
+  {
+   "name": "normal",
+   "icon_name": "icon.q.normal",
+   "order": "a",
+   "hidden": false,
+   "level": 0,
+   "beacon_power_multiplier": 1,
+   "mining_drill_resource_drain_multiplier": 1,
+   "next_probability": 1,
+   "next": "uncommon",
+   "chain_probability": 0.1,
+   "localised_name": "Normal"
+  },
+  {
+   "name": "uncommon",
+   "icon_name": "icon.q.uncommon",
+   "order": "b",
+   "hidden": false,
+   "level": 1,
+   "beacon_power_multiplier": 0.8333333134651184,
+   "mining_drill_resource_drain_multiplier": 0.8333333134651184,
+   "next_probability": 1,
+   "next": "rare",
+   "chain_probability": 0.1,
+   "localised_name": "Uncommon"
+  },
+  {
+   "name": "rare",
+   "icon_name": "icon.q.rare",
+   "order": "c",
+   "hidden": false,
+   "level": 2,
+   "beacon_power_multiplier": 0.6666666865348816,
+   "mining_drill_resource_drain_multiplier": 0.6666666865348816,
+   "next_probability": 1,
+   "next": "epic",
+   "chain_probability": 0.1,
+   "localised_name": "Rare"
+  },
+  {
+   "name": "epic",
+   "icon_name": "icon.q.epic",
+   "order": "d",
+   "hidden": false,
+   "level": 3,
+   "beacon_power_multiplier": 0.5,
+   "mining_drill_resource_drain_multiplier": 0.5,
+   "next_probability": 1,
+   "next": "legendary",
+   "chain_probability": 0.1,
+   "localised_name": "Epic"
+  },
+  {
+   "name": "legendary",
+   "icon_name": "icon.q.legendary",
+   "order": "e",
+   "hidden": false,
+   "level": 5,
+   "beacon_power_multiplier": 0.1666666716337204,
+   "mining_drill_resource_drain_multiplier": 0.1666666716337204,
+   "chain_probability": 0,
+   "localised_name": "Legendary"
+  },
+  {
+   "name": "quality-unknown",
+   "icon_name": "icon.q.quality-unknown",
+   "order": "z",
+   "hidden": true,
+   "level": 0,
+   "beacon_power_multiplier": 1,
+   "mining_drill_resource_drain_multiplier": 1,
+   "chain_probability": 0,
+   "localised_name": "Unknown"
+  }
+ ],
+ "groups": [
+  {
+   "name": "logistics",
+   "icon_name": "icon.g.logistics",
+   "order": "a",
+   "subgroups": [
+    "storage",
+    "belt",
+    "inserter",
+    "energy-pipe-distribution",
+    "train-transport",
+    "transport",
+    "logistic-network",
+    "circuit-network",
+    "terrain"
+   ],
+   "localised_name": "Logistics"
+  },
+  {
+   "name": "production",
+   "icon_name": "icon.g.production",
+   "order": "b",
+   "subgroups": [
+    "tool",
+    "energy",
+    "extraction-machine",
+    "smelting-machine",
+    "agriculture",
+    "production-machine",
+    "environmental-protection",
+    "module"
+   ],
+   "localised_name": "Production"
+  },
+  {
+   "name": "intermediate-products",
+   "icon_name": "icon.g.intermediate-products",
+   "order": "c",
+   "subgroups": [
+    "fluid-recipes",
+    "raw-resource",
+    "raw-material",
+    "barrel",
+    "fill-barrel",
+    "empty-barrel",
+    "intermediate-product",
+    "intermediate-recipe",
+    "uranium-processing",
+    "vulcanus-processes",
+    "fulgora-processes",
+    "agriculture-processes",
+    "agriculture-products",
+    "nauvis-agriculture",
+    "aquilo-processes",
+    "science-pack",
+    "internal-process"
+   ],
+   "localised_name": "Intermediate products"
+  },
+  {
+   "name": "space",
+   "icon_name": "icon.g.space",
+   "order": "d",
+   "subgroups": [
+    "space-interactors",
+    "space-platform",
+    "space-rocket",
+    "space-related",
+    "space-environment",
+    "space-material",
+    "space-crushing",
+    "space-processing",
+    "planets",
+    "planet-connections"
+   ],
+   "localised_name": "Space"
+  },
+  {
+   "name": "combat",
+   "icon_name": "icon.g.combat",
+   "order": "e",
+   "subgroups": [
+    "gun",
+    "ammo",
+    "capsule",
+    "armor",
+    "equipment",
+    "utility-equipment",
+    "military-equipment",
+    "defensive-structure",
+    "turret",
+    "ammo-category"
+   ],
+   "localised_name": "Combat"
+  },
+  {
+   "name": "fluids",
+   "icon_name": "icon.g.fluids",
+   "order": "f",
+   "subgroups": [
+    "fluid"
+   ],
+   "localised_name": "Fluids"
+  },
+  {
+   "name": "signals",
+   "icon_name": "icon.g.signals",
+   "order": "g",
+   "subgroups": [
+    "virtual-signal-special",
+    "virtual-signal-number",
+    "virtual-signal-letter",
+    "virtual-signal-punctuation",
+    "virtual-signal-math",
+    "virtual-signal-color",
+    "virtual-signal",
+    "shapes",
+    "arrows",
+    "arrows-misc",
+    "pictographs",
+    "bullets"
+   ],
+   "localised_name": "Signals"
+  },
+  {
+   "name": "enemies",
+   "icon_name": "icon.g.enemies",
+   "order": "h",
+   "subgroups": [
+    "enemies"
+   ],
+   "localised_name": "Enemies"
+  },
+  {
+   "name": "tiles",
+   "icon_name": "icon.g.tiles",
+   "order": "i",
+   "subgroups": [
+    "artificial-tiles",
+    "nauvis-tiles",
+    "vulcanus-tiles",
+    "gleba-water-tiles",
+    "gleba-tiles",
+    "fulgora-tiles",
+    "aquilo-tiles",
+    "special-tiles"
+   ],
+   "localised_name": "Tiles"
+  },
+  {
+   "name": "environment",
+   "icon_name": "icon.g.environment",
+   "order": "l",
+   "subgroups": [
+    "cliffs",
+    "creatures",
+    "trees",
+    "grass",
+    "mineable-fluids",
+    "obstacles",
+    "corpses",
+    "storage-remnants",
+    "belt-remnants",
+    "inserter-remnants",
+    "energy-pipe-distribution-remnants",
+    "train-transport-remnants",
+    "transport-remnants",
+    "logistic-network-remnants",
+    "circuit-network-remnants",
+    "energy-remnants",
+    "extraction-machine-remnants",
+    "smelting-machine-remnants",
+    "agriculture-remnants",
+    "production-machine-remnants",
+    "environmental-protection-remnants",
+    "defensive-structure-remnants",
+    "generic-remnants",
+    "scorchmarks",
+    "remnants",
+    "wrecks",
+    "space-platform-remnants"
+   ],
+   "localised_name": "Environment"
+  },
+  {
+   "name": "effects",
+   "icon_name": "icon.g.effects",
+   "order": "y",
+   "subgroups": [
+    "storage-explosions",
+    "belt-explosions",
+    "inserter-explosions",
+    "energy-pipe-distribution-explosions",
+    "train-transport-explosions",
+    "transport-explosions",
+    "logistic-network-explosions",
+    "circuit-network-explosions",
+    "energy-explosions",
+    "extraction-machine-explosions",
+    "smelting-machine-explosions",
+    "agriculture-explosions",
+    "production-machine-explosions",
+    "environmental-protection-explosions",
+    "module-explosions",
+    "campaign-explosions",
+    "space-platform-explosions",
+    "gun-explosions",
+    "defensive-structure-explosions",
+    "capsule-explosions",
+    "tree-explosions",
+    "rock-explosions",
+    "ground-explosions",
+    "decorative-explosions",
+    "enemy-death-explosions",
+    "fluid-explosions",
+    "explosions",
+    "hit-effects",
+    "particles"
+   ],
+   "localised_name": "Effects"
+  },
+  {
+   "name": "other",
+   "icon_name": "icon.g.other",
+   "order": "z",
+   "subgroups": [
+    "parameters",
+    "qualities",
+    "spawnables",
+    "other"
+   ],
+   "localised_name": "Unsorted"
+  }
+ ],
+ "subgroups": [
+  {
+   "name": "artificial-tiles",
+   "order": "a"
+  },
+  {
+   "name": "cliffs",
+   "order": "a"
+  },
+  {
+   "name": "creatures",
+   "order": "a"
+  },
+  {
+   "name": "enemies",
+   "order": "a"
+  },
+  {
+   "name": "fluid",
+   "order": "a"
+  },
+  {
+   "name": "fluid-recipes",
+   "order": "a"
+  },
+  {
+   "name": "gun",
+   "order": "a"
+  },
+  {
+   "name": "parameters",
+   "order": "a"
+  },
+  {
+   "name": "space-interactors",
+   "order": "a"
+  },
+  {
+   "name": "space-platform",
+   "order": "a"
+  },
+  {
+   "name": "storage",
+   "order": "a"
+  },
+  {
+   "name": "tool",
+   "order": "a"
+  },
+  {
+   "name": "virtual-signal-special",
+   "order": "a"
+  },
+  {
+   "name": "storage-explosions",
+   "order": "aa"
+  },
+  {
+   "name": "trees",
+   "order": "aa"
+  },
+  {
+   "name": "belt-explosions",
+   "order": "ab"
+  },
+  {
+   "name": "inserter-explosions",
+   "order": "ac"
+  },
+  {
+   "name": "energy-pipe-distribution-explosions",
+   "order": "ad"
+  },
+  {
+   "name": "train-transport-explosions",
+   "order": "ae"
+  },
+  {
+   "name": "transport-explosions",
+   "order": "af"
+  },
+  {
+   "name": "logistic-network-explosions",
+   "order": "ag"
+  },
+  {
+   "name": "circuit-network-explosions",
+   "order": "ah"
+  },
+  {
+   "name": "ammo",
+   "order": "b"
+  },
+  {
+   "name": "belt",
+   "order": "b"
+  },
+  {
+   "name": "energy",
+   "order": "b"
+  },
+  {
+   "name": "grass",
+   "order": "b"
+  },
+  {
+   "name": "nauvis-tiles",
+   "order": "b"
+  },
+  {
+   "name": "qualities",
+   "order": "b"
+  },
+  {
+   "name": "raw-resource",
+   "order": "b"
+  },
+  {
+   "name": "space-rocket",
+   "order": "b"
+  },
+  {
+   "name": "virtual-signal-number",
+   "order": "b"
+  },
+  {
+   "name": "energy-explosions",
+   "order": "ba"
+  },
+  {
+   "name": "mineable-fluids",
+   "order": "ba"
+  },
+  {
+   "name": "extraction-machine-explosions",
+   "order": "bb"
+  },
+  {
+   "name": "obstacles",
+   "order": "bb"
+  },
+  {
+   "name": "smelting-machine-explosions",
+   "order": "bc"
+  },
+  {
+   "name": "agriculture-explosions",
+   "order": "bca"
+  },
+  {
+   "name": "production-machine-explosions",
+   "order": "bd"
+  },
+  {
+   "name": "environmental-protection-explosions",
+   "order": "bdb"
+  },
+  {
+   "name": "module-explosions",
+   "order": "be"
+  },
+  {
+   "name": "campaign-explosions",
+   "order": "bf"
+  },
+  {
+   "name": "capsule",
+   "order": "c"
+  },
+  {
+   "name": "corpses",
+   "order": "c"
+  },
+  {
+   "name": "extraction-machine",
+   "order": "c"
+  },
+  {
+   "name": "inserter",
+   "order": "c"
+  },
+  {
+   "name": "raw-material",
+   "order": "c"
+  },
+  {
+   "name": "space-platform-explosions",
+   "order": "c"
+  },
+  {
+   "name": "spawnables",
+   "order": "c"
+  },
+  {
+   "name": "virtual-signal-letter",
+   "order": "c"
+  },
+  {
+   "name": "vulcanus-tiles",
+   "order": "c"
+  },
+  {
+   "name": "gun-explosions",
+   "order": "ca"
+  },
+  {
+   "name": "defensive-structure-explosions",
+   "order": "cb"
+  },
+  {
+   "name": "virtual-signal-punctuation",
+   "order": "cb"
+  },
+  {
+   "name": "capsule-explosions",
+   "order": "cc"
+  },
+  {
+   "name": "tree-explosions",
+   "order": "cd"
+  },
+  {
+   "name": "virtual-signal-math",
+   "order": "cd"
+  },
+  {
+   "name": "armor",
+   "order": "d"
+  },
+  {
+   "name": "barrel",
+   "order": "d"
+  },
+  {
+   "name": "energy-pipe-distribution",
+   "order": "d"
+  },
+  {
+   "name": "other",
+   "order": "d"
+  },
+  {
+   "name": "smelting-machine",
+   "order": "d"
+  },
+  {
+   "name": "virtual-signal-color",
+   "order": "d"
+  },
+  {
+   "name": "gleba-water-tiles",
+   "order": "d-a"
+  },
+  {
+   "name": "gleba-tiles",
+   "order": "d-b"
+  },
+  {
+   "name": "agriculture",
+   "order": "da"
+  },
+  {
+   "name": "rock-explosions",
+   "order": "da"
+  },
+  {
+   "name": "storage-remnants",
+   "order": "da"
+  },
+  {
+   "name": "belt-remnants",
+   "order": "db"
+  },
+  {
+   "name": "ground-explosions",
+   "order": "db"
+  },
+  {
+   "name": "decorative-explosions",
+   "order": "dc"
+  },
+  {
+   "name": "inserter-remnants",
+   "order": "dc"
+  },
+  {
+   "name": "energy-pipe-distribution-remnants",
+   "order": "dd"
+  },
+  {
+   "name": "enemy-death-explosions",
+   "order": "de"
+  },
+  {
+   "name": "train-transport-remnants",
+   "order": "de"
+  },
+  {
+   "name": "fluid-explosions",
+   "order": "df"
+  },
+  {
+   "name": "transport-remnants",
+   "order": "df"
+  },
+  {
+   "name": "explosions",
+   "order": "dg"
+  },
+  {
+   "name": "logistic-network-remnants",
+   "order": "dg"
+  },
+  {
+   "name": "circuit-network-remnants",
+   "order": "dh"
+  },
+  {
+   "name": "energy-remnants",
+   "order": "di"
+  },
+  {
+   "name": "extraction-machine-remnants",
+   "order": "di"
+  },
+  {
+   "name": "smelting-machine-remnants",
+   "order": "dj"
+  },
+  {
+   "name": "agriculture-remnants",
+   "order": "dja"
+  },
+  {
+   "name": "production-machine-remnants",
+   "order": "dk"
+  },
+  {
+   "name": "environmental-protection-remnants",
+   "order": "dkb"
+  },
+  {
+   "name": "defensive-structure-remnants",
+   "order": "dl"
+  },
+  {
+   "name": "generic-remnants",
+   "order": "dl"
+  },
+  {
+   "name": "scorchmarks",
+   "order": "dm"
+  },
+  {
+   "name": "remnants",
+   "order": "dz"
+  },
+  {
+   "name": "equipment",
+   "order": "e"
+  },
+  {
+   "name": "fill-barrel",
+   "order": "e"
+  },
+  {
+   "name": "fulgora-tiles",
+   "order": "e"
+  },
+  {
+   "name": "hit-effects",
+   "order": "e"
+  },
+  {
+   "name": "particles",
+   "order": "e"
+  },
+  {
+   "name": "production-machine",
+   "order": "e"
+  },
+  {
+   "name": "space-related",
+   "order": "e"
+  },
+  {
+   "name": "train-transport",
+   "order": "e"
+  },
+  {
+   "name": "virtual-signal",
+   "order": "e"
+  },
+  {
+   "name": "wrecks",
+   "order": "e"
+  },
+  {
+   "name": "space-platform-remnants",
+   "order": "eb"
+  },
+  {
+   "name": "aquilo-tiles",
+   "order": "f"
+  },
+  {
+   "name": "empty-barrel",
+   "order": "f"
+  },
+  {
+   "name": "environmental-protection",
+   "order": "f"
+  },
+  {
+   "name": "shapes",
+   "order": "f"
+  },
+  {
+   "name": "space-environment",
+   "order": "f"
+  },
+  {
+   "name": "transport",
+   "order": "f"
+  },
+  {
+   "name": "utility-equipment",
+   "order": "f"
+  },
+  {
+   "name": "arrows",
+   "order": "g"
+  },
+  {
+   "name": "intermediate-product",
+   "order": "g"
+  },
+  {
+   "name": "logistic-network",
+   "order": "g"
+  },
+  {
+   "name": "military-equipment",
+   "order": "g"
+  },
+  {
+   "name": "module",
+   "order": "g"
+  },
+  {
+   "name": "space-material",
+   "order": "g"
+  },
+  {
+   "name": "special-tiles",
+   "order": "g"
+  },
+  {
+   "name": "arrows-misc",
+   "order": "h"
+  },
+  {
+   "name": "circuit-network",
+   "order": "h"
+  },
+  {
+   "name": "defensive-structure",
+   "order": "h"
+  },
+  {
+   "name": "intermediate-recipe",
+   "order": "h"
+  },
+  {
+   "name": "space-crushing",
+   "order": "h"
+  },
+  {
+   "name": "pictographs",
+   "order": "i"
+  },
+  {
+   "name": "space-processing",
+   "order": "i"
+  },
+  {
+   "name": "terrain",
+   "order": "i"
+  },
+  {
+   "name": "turret",
+   "order": "i"
+  },
+  {
+   "name": "uranium-processing",
+   "order": "i"
+  },
+  {
+   "name": "ammo-category",
+   "order": "j"
+  },
+  {
+   "name": "bullets",
+   "order": "j"
+  },
+  {
+   "name": "planets",
+   "order": "j"
+  },
+  {
+   "name": "planet-connections",
+   "order": "k"
+  },
+  {
+   "name": "vulcanus-processes",
+   "order": "k"
+  },
+  {
+   "name": "fulgora-processes",
+   "order": "l"
+  },
+  {
+   "name": "agriculture-processes",
+   "order": "m"
+  },
+  {
+   "name": "agriculture-products",
+   "order": "n"
+  },
+  {
+   "name": "nauvis-agriculture",
+   "order": "o"
+  },
+  {
+   "name": "aquilo-processes",
+   "order": "p"
+  },
+  {
+   "name": "science-pack",
+   "order": "y"
+  },
+  {
+   "name": "internal-process",
+   "order": "z"
+  }
+ ],
+ "technologies": [],
+ "items": [
+  {
+   "name": "boiler",
+   "icon_name": "icon.i.boiler",
+   "order": "b[steam-power]-a[boiler]",
+   "subgroup": "energy",
+   "stack_size": 50,
+   "weight": 20000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Boiler"
+  },
+  {
+   "name": "steam-engine",
+   "icon_name": "icon.i.steam-engine",
+   "order": "b[steam-power]-b[steam-engine]",
+   "subgroup": "energy",
+   "stack_size": 10,
+   "weight": 100000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Steam engine"
+  },
+  {
+   "name": "offshore-pump",
+   "icon_name": "icon.i.offshore-pump",
+   "order": "b[fluids]-a[offshore-pump]",
+   "subgroup": "extraction-machine",
+   "stack_size": 20,
+   "weight": 50000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Offshore pump"
+  },
+  {
+   "name": "stone-furnace",
+   "icon_name": "icon.i.stone-furnace",
+   "order": "a[stone-furnace]",
+   "subgroup": "smelting-machine",
+   "stack_size": 50,
+   "weight": 20000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Stone furnace"
+  },
+  {
+   "name": "biochamber",
+   "icon_name": "icon.i.biochamber",
+   "order": "b[biochamber]",
+   "subgroup": "agriculture",
+   "stack_size": 20,
+   "weight": 50000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Biochamber"
+  },
+  {
+   "name": "assembling-machine-1",
+   "icon_name": "icon.i.assembling-machine-1",
+   "order": "a[assembling-machine-1]",
+   "subgroup": "production-machine",
+   "stack_size": 50,
+   "weight": 20000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Assembling machine 1"
+  },
+  {
+   "name": "assembling-machine-2",
+   "icon_name": "icon.i.assembling-machine-2",
+   "order": "b[assembling-machine-2]",
+   "subgroup": "production-machine",
+   "stack_size": 50,
+   "weight": 20000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Assembling machine 2"
+  },
+  {
+   "name": "centrifuge",
+   "icon_name": "icon.i.centrifuge",
+   "order": "f[centrifuge]",
+   "subgroup": "production-machine",
+   "stack_size": 10,
+   "weight": 662500,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Centrifuge"
+  },
+  {
+   "name": "electromagnetic-plant",
+   "icon_name": "icon.i.electromagnetic-plant",
+   "order": "g[electromagnetic-plant]",
+   "subgroup": "production-machine",
+   "stack_size": 20,
+   "weight": 200000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Electromagnetic plant"
+  },
+  {
+   "name": "productivity-module",
+   "icon_name": "icon.i.productivity-module",
+   "order": "c[productivity]-a[productivity-module-1]",
+   "subgroup": "module",
+   "stack_size": 50,
+   "weight": 20000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Productivity module"
+  },
+  {
+   "name": "quality-module-3",
+   "icon_name": "icon.i.quality-module-3",
+   "order": "d[quality]-c[quality-module-3]",
+   "subgroup": "module",
+   "stack_size": 50,
+   "weight": 20000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Quality module 3"
+  },
+  {
+   "name": "wood",
+   "icon_name": "icon.i.wood",
+   "order": "a[wood]",
+   "subgroup": "raw-resource",
+   "stack_size": 100,
+   "weight": 2000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "fuel_category": "chemical",
+   "fuel_categories": [
+    "chemical"
+   ],
+   "fuel_value": 2000000,
+   "fuel_emissions_multiplier": 1,
+   "localised_name": "Wood"
+  },
+  {
+   "name": "coal",
+   "icon_name": "icon.i.coal",
+   "order": "b[coal]",
+   "subgroup": "raw-resource",
+   "stack_size": 50,
+   "weight": 2000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "fuel_category": "chemical",
+   "fuel_categories": [
+    "chemical"
+   ],
+   "fuel_value": 4000000,
+   "fuel_emissions_multiplier": 1,
+   "localised_name": "Coal"
+  },
+  {
+   "name": "iron-ore",
+   "icon_name": "icon.i.iron-ore",
+   "order": "e[iron-ore]",
+   "subgroup": "raw-resource",
+   "stack_size": 50,
+   "weight": 2000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Iron ore"
+  },
+  {
+   "name": "copper-ore",
+   "icon_name": "icon.i.copper-ore",
+   "order": "f[copper-ore]",
+   "subgroup": "raw-resource",
+   "stack_size": 50,
+   "weight": 2000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Copper ore"
+  },
+  {
+   "name": "uranium-ore",
+   "icon_name": "icon.i.uranium-ore",
+   "order": "g[uranium-ore]",
+   "subgroup": "raw-resource",
+   "stack_size": 50,
+   "weight": 5000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Uranium ore"
+  },
+  {
+   "name": "iron-plate",
+   "icon_name": "icon.i.iron-plate",
+   "order": "a[smelting]-a[iron-plate]",
+   "subgroup": "raw-material",
+   "stack_size": 100,
+   "weight": 1000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Iron plate"
+  },
+  {
+   "name": "copper-plate",
+   "icon_name": "icon.i.copper-plate",
+   "order": "a[smelting]-b[copper-plate]",
+   "subgroup": "raw-material",
+   "stack_size": 100,
+   "weight": 1000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Copper plate"
+  },
+  {
+   "name": "copper-cable",
+   "icon_name": "icon.i.copper-cable",
+   "order": "a[basic-intermediates]-c[copper-cable]",
+   "subgroup": "intermediate-product",
+   "stack_size": 200,
+   "weight": 250,
+   "ingredient_to_weight_coefficient": 0.25,
+   "localised_name": "Copper cable"
+  },
+  {
+   "name": "electronic-circuit",
+   "icon_name": "icon.i.electronic-circuit",
+   "order": "b[circuits]-a[electronic-circuit]",
+   "subgroup": "intermediate-product",
+   "stack_size": 200,
+   "weight": 500,
+   "ingredient_to_weight_coefficient": 0.28,
+   "localised_name": "Electronic circuit"
+  },
+  {
+   "name": "uranium-235",
+   "icon_name": "icon.i.uranium-235",
+   "order": "a[uranium-processing]-b[uranium-235]",
+   "subgroup": "uranium-processing",
+   "stack_size": 100,
+   "weight": 50000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Uranium-235"
+  },
+  {
+   "name": "uranium-238",
+   "icon_name": "icon.i.uranium-238",
+   "order": "a[uranium-processing]-c[uranium-238]",
+   "subgroup": "uranium-processing",
+   "stack_size": 100,
+   "weight": 50000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Uranium-238"
+  },
+  {
+   "name": "nutrients",
+   "icon_name": "icon.i.nutrients",
+   "order": "c[nutrients]-b[nutrients]",
+   "subgroup": "agriculture-processes",
+   "stack_size": 100,
+   "weight": 500,
+   "ingredient_to_weight_coefficient": 0.5,
+   "fuel_category": "nutrients",
+   "fuel_categories": [
+    "nutrients"
+   ],
+   "fuel_value": 2000000,
+   "fuel_emissions_multiplier": 1,
+   "localised_name": "Nutrients"
+  },
+  {
+   "name": "rocket-silo",
+   "icon_name": "icon.i.rocket-silo",
+   "order": "a[rocket-silo]",
+   "subgroup": "space-interactors",
+   "stack_size": 1,
+   "weight": 10000000,
+   "ingredient_to_weight_coefficient": 0.5,
+   "localised_name": "Rocket silo"
+  }
+ ],
+ "fluids": [
+  {
+   "name": "water",
+   "icon_name": "icon.i.water",
+   "order": "a[fluid]-a[water]-a[water]",
+   "subgroup": "fluid",
+   "default_temperature": 15,
+   "max_temperature": 100,
+   "gas_temperature": 340282346638528942488602606004204804240,
+   "heat_capacity": 2000,
+   "localised_name": "Water"
+  },
+  {
+   "name": "steam",
+   "icon_name": "icon.i.steam",
+   "order": "a[fluid]-a[water]-b[steam]",
+   "subgroup": "fluid",
+   "default_temperature": 15,
+   "max_temperature": 500,
+   "gas_temperature": 15,
+   "heat_capacity": 200,
+   "localised_name": "Steam"
+  }
+ ],
+ "modules": [
+  {
+   "name": "productivity-module",
+   "icon_name": "icon.e.productivity-module",
+   "icon_alt_name": "icon.i.productivity-module",
+   "order": "c[productivity]-a[productivity-module-1]",
+   "category": "productivity",
+   "tier": 1,
+   "module_effects": {
+    "consumption": 0.4,
+    "speed": -0.05,
+    "productivity": 0.04,
+    "pollution": 0.05,
+    "quality": 0
+   },
+   "q_module_effects": [
+    {
+     "quality": "normal",
+     "consumption": 0.4,
+     "speed": -0.05,
+     "productivity": 0.04,
+     "pollution": 0.05,
+     "quality_effect": 0
+    },
+    {
+     "quality": "uncommon",
+     "consumption": 0.4,
+     "speed": -0.05,
+     "productivity": 0.052000000000000005,
+     "pollution": 0.05,
+     "quality_effect": 0
+    },
+    {
+     "quality": "rare",
+     "consumption": 0.4,
+     "speed": -0.05,
+     "productivity": 0.064,
+     "pollution": 0.05,
+     "quality_effect": 0
+    },
+    {
+     "quality": "epic",
+     "consumption": 0.4,
+     "speed": -0.05,
+     "productivity": 0.076,
+     "pollution": 0.05,
+     "quality_effect": 0
+    },
+    {
+     "quality": "legendary",
+     "consumption": 0.4,
+     "speed": -0.05,
+     "productivity": 0.1,
+     "pollution": 0.05,
+     "quality_effect": 0
+    },
+    {
+     "quality": "quality-unknown",
+     "consumption": 0.4,
+     "speed": -0.05,
+     "productivity": 0.04,
+     "pollution": 0.05,
+     "quality_effect": 0
+    }
+   ],
+   "localised_name": "Productivity module"
+  },
+  {
+   "name": "quality-module-3",
+   "icon_name": "icon.e.quality-module-3",
+   "icon_alt_name": "icon.i.quality-module-3",
+   "order": "d[quality]-c[quality-module-3]",
+   "category": "quality",
+   "tier": 3,
+   "module_effects": {
+    "consumption": 0,
+    "speed": -0.05,
+    "productivity": 0,
+    "pollution": 0,
+    "quality": 0.025
+   },
+   "q_module_effects": [
+    {
+     "quality": "normal",
+     "consumption": 0,
+     "speed": -0.05,
+     "productivity": 0,
+     "pollution": 0,
+     "quality_effect": 0.025
+    },
+    {
+     "quality": "uncommon",
+     "consumption": 0,
+     "speed": -0.05,
+     "productivity": 0,
+     "pollution": 0,
+     "quality_effect": 0.0325
+    },
+    {
+     "quality": "rare",
+     "consumption": 0,
+     "speed": -0.05,
+     "productivity": 0,
+     "pollution": 0,
+     "quality_effect": 0.04
+    },
+    {
+     "quality": "epic",
+     "consumption": 0,
+     "speed": -0.05,
+     "productivity": 0,
+     "pollution": 0,
+     "quality_effect": 0.0475
+    },
+    {
+     "quality": "legendary",
+     "consumption": 0,
+     "speed": -0.05,
+     "productivity": 0,
+     "pollution": 0,
+     "quality_effect": 0.0625
+    },
+    {
+     "quality": "quality-unknown",
+     "consumption": 0,
+     "speed": -0.05,
+     "productivity": 0,
+     "pollution": 0,
+     "quality_effect": 0.025
+    }
+   ],
+   "localised_name": "Quality module 3"
+  }
+ ],
+ "entities": [
+  {
+   "name": "boiler",
+   "icon_name": "icon.e.boiler",
+   "icon_alt_name": "icon.i.boiler",
+   "order": "z-b[steam-power]-a[boiler]",
+   "type": "boiler",
+   "module_inventory_size": 0,
+   "items_to_place_this": [
+    "boiler"
+   ],
+   "target_temperature": 165,
+   "fluid_ingredient": "water",
+   "fluid_product": "steam",
+   "energy_usage": 0,
+   "q_max_energy_usage": [
+    {
+     "quality": "normal",
+     "value": 1800000
+    },
+    {
+     "quality": "uncommon",
+     "value": 2339999.9141693115
+    },
+    {
+     "quality": "rare",
+     "value": 2880000.0429153442
+    },
+    {
+     "quality": "epic",
+     "value": 3419999.9570846558
+    },
+    {
+     "quality": "legendary",
+     "value": 4500000
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 1800000
+    }
+   ],
+   "q_energy_production": [
+    {
+     "quality": "normal",
+     "value": 0
+    },
+    {
+     "quality": "uncommon",
+     "value": 0
+    },
+    {
+     "quality": "rare",
+     "value": 0
+    },
+    {
+     "quality": "epic",
+     "value": 0
+    },
+    {
+     "quality": "legendary",
+     "value": 0
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 0
+    }
+   ],
+   "fuel_type": "item",
+   "fuel_effectivity": 1,
+   "pollution": {
+    "pollution": 2.777777777777778e-07,
+    "spores": 0
+   },
+   "fuel_categories": [
+    "chemical"
+   ],
+   "localised_name": "Boiler"
+  },
+  {
+   "name": "steam-engine",
+   "icon_name": "icon.e.steam-engine",
+   "icon_alt_name": "icon.i.steam-engine",
+   "order": "z-b[steam-power]-b[steam-engine]",
+   "type": "generator",
+   "fluid_usage_per_sec": 30,
+   "module_inventory_size": 0,
+   "items_to_place_this": [
+    "steam-engine"
+   ],
+   "full_power_temperature": 165,
+   "max_power_output": 900000,
+   "minimum_temperature": 100,
+   "fluid_ingredient": "steam",
+   "energy_usage": 0,
+   "q_max_energy_usage": [
+    {
+     "quality": "normal",
+     "value": 0
+    },
+    {
+     "quality": "uncommon",
+     "value": 0
+    },
+    {
+     "quality": "rare",
+     "value": 0
+    },
+    {
+     "quality": "epic",
+     "value": 0
+    },
+    {
+     "quality": "legendary",
+     "value": 0
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 0
+    }
+   ],
+   "q_energy_production": [
+    {
+     "quality": "normal",
+     "value": 900000
+    },
+    {
+     "quality": "uncommon",
+     "value": 1169999.9570846558
+    },
+    {
+     "quality": "rare",
+     "value": 1440000.0214576721
+    },
+    {
+     "quality": "epic",
+     "value": 1709999.9785423279
+    },
+    {
+     "quality": "legendary",
+     "value": 2250000
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 900000
+    }
+   ],
+   "fuel_type": "electricity",
+   "fuel_effectivity": 1,
+   "drain": 0,
+   "pollution": {
+    "pollution": 0,
+    "spores": 0
+   },
+   "localised_name": "Steam engine"
+  },
+  {
+   "name": "offshore-pump",
+   "icon_name": "icon.e.offshore-pump",
+   "icon_alt_name": "icon.i.offshore-pump",
+   "order": "z-b[fluids]-a[offshore-pump]",
+   "type": "offshore-pump",
+   "speed": 20,
+   "module_inventory_size": 0,
+   "items_to_place_this": [
+    "offshore-pump"
+   ],
+   "in_pipes": 0,
+   "in_pipe_filters": {},
+   "out_pipes": 1,
+   "out_pipe_filters": {},
+   "io_pipes": 0,
+   "io_pipe_filters": {},
+   "energy_usage": 1000,
+   "q_max_energy_usage": [
+    {
+     "quality": "normal",
+     "value": 60000
+    },
+    {
+     "quality": "uncommon",
+     "value": 60000
+    },
+    {
+     "quality": "rare",
+     "value": 60000
+    },
+    {
+     "quality": "epic",
+     "value": 60000
+    },
+    {
+     "quality": "legendary",
+     "value": 60000
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 60000
+    }
+   ],
+   "q_energy_production": [
+    {
+     "quality": "normal",
+     "value": 0
+    },
+    {
+     "quality": "uncommon",
+     "value": 0
+    },
+    {
+     "quality": "rare",
+     "value": 0
+    },
+    {
+     "quality": "epic",
+     "value": 0
+    },
+    {
+     "quality": "legendary",
+     "value": 0
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 0
+    }
+   ],
+   "fuel_type": "void",
+   "fuel_effectivity": 1,
+   "pollution": {
+    "pollution": 0,
+    "spores": 0
+   },
+   "localised_name": "Offshore pump"
+  },
+  {
+   "name": "stone-furnace",
+   "icon_name": "icon.e.stone-furnace",
+   "icon_alt_name": "icon.i.stone-furnace",
+   "order": "z-a[stone-furnace]",
+   "type": "furnace",
+   "next_upgrade": "steel-furnace",
+   "q_speed": [
+    {
+     "quality": "normal",
+     "value": 1
+    },
+    {
+     "quality": "uncommon",
+     "value": 1.3
+    },
+    {
+     "quality": "rare",
+     "value": 1.6
+    },
+    {
+     "quality": "epic",
+     "value": 1.9
+    },
+    {
+     "quality": "legendary",
+     "value": 2.5
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 1
+    }
+   ],
+   "module_inventory_size": 0,
+   "base_module_effects": {
+    "consumption": 0,
+    "speed": 0,
+    "productivity": 0,
+    "pollution": 0,
+    "quality": 0
+   },
+   "uses_module_effects": false,
+   "uses_beacon_effects": false,
+   "uses_surface_effects": true,
+   "allowed_effects": {
+    "consumption": true,
+    "speed": true,
+    "productivity": false,
+    "pollution": true,
+    "quality": false
+   },
+   "items_to_place_this": [
+    "stone-furnace"
+   ],
+   "crafting_categories": [
+    "smelting"
+   ],
+   "craftable_recipes": [
+    "copper-plate",
+    "iron-plate"
+   ],
+   "in_pipes": 0,
+   "in_pipe_filters": {},
+   "out_pipes": 0,
+   "out_pipe_filters": {},
+   "io_pipes": 0,
+   "io_pipe_filters": {},
+   "energy_usage": 1500,
+   "q_max_energy_usage": [
+    {
+     "quality": "normal",
+     "value": 90000
+    },
+    {
+     "quality": "uncommon",
+     "value": 90000
+    },
+    {
+     "quality": "rare",
+     "value": 90000
+    },
+    {
+     "quality": "epic",
+     "value": 90000
+    },
+    {
+     "quality": "legendary",
+     "value": 90000
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 90000
+    }
+   ],
+   "q_energy_production": [
+    {
+     "quality": "normal",
+     "value": 0
+    },
+    {
+     "quality": "uncommon",
+     "value": 0
+    },
+    {
+     "quality": "rare",
+     "value": 0
+    },
+    {
+     "quality": "epic",
+     "value": 0
+    },
+    {
+     "quality": "legendary",
+     "value": 0
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 0
+    }
+   ],
+   "fuel_type": "item",
+   "fuel_effectivity": 1,
+   "pollution": {
+    "pollution": 3.7037037037037036e-07,
+    "spores": 0
+   },
+   "fuel_categories": [
+    "chemical"
+   ],
+   "localised_name": "Stone furnace"
+  },
+  {
+   "name": "biochamber",
+   "icon_name": "icon.e.biochamber",
+   "icon_alt_name": "icon.i.biochamber",
+   "order": "z-b[biochamber]",
+   "type": "assembling-machine",
+   "q_speed": [
+    {
+     "quality": "normal",
+     "value": 2
+    },
+    {
+     "quality": "uncommon",
+     "value": 2.6
+    },
+    {
+     "quality": "rare",
+     "value": 3.2
+    },
+    {
+     "quality": "epic",
+     "value": 3.8
+    },
+    {
+     "quality": "legendary",
+     "value": 5
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 2
+    }
+   ],
+   "module_inventory_size": 4,
+   "base_module_effects": {
+    "consumption": 0,
+    "speed": 0,
+    "productivity": 0.5,
+    "pollution": 0,
+    "quality": 0
+   },
+   "uses_module_effects": true,
+   "uses_beacon_effects": true,
+   "uses_surface_effects": true,
+   "allowed_effects": {
+    "consumption": true,
+    "speed": true,
+    "productivity": true,
+    "pollution": true,
+    "quality": true
+   },
+   "items_to_place_this": [
+    "biochamber"
+   ],
+   "crafting_categories": [
+    "organic",
+    "parameters"
+   ],
+   "craftable_recipes": [],
+   "in_pipes": 2,
+   "in_pipe_filters": {},
+   "out_pipes": 2,
+   "out_pipe_filters": {},
+   "io_pipes": 0,
+   "io_pipe_filters": {},
+   "energy_usage": 8333.333333333334,
+   "q_max_energy_usage": [
+    {
+     "quality": "normal",
+     "value": 500000.00000000006
+    },
+    {
+     "quality": "uncommon",
+     "value": 500000.00000000006
+    },
+    {
+     "quality": "rare",
+     "value": 500000.00000000006
+    },
+    {
+     "quality": "epic",
+     "value": 500000.00000000006
+    },
+    {
+     "quality": "legendary",
+     "value": 500000.00000000006
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 500000.00000000006
+    }
+   ],
+   "q_energy_production": [
+    {
+     "quality": "normal",
+     "value": 0
+    },
+    {
+     "quality": "uncommon",
+     "value": 0
+    },
+    {
+     "quality": "rare",
+     "value": 0
+    },
+    {
+     "quality": "epic",
+     "value": 0
+    },
+    {
+     "quality": "legendary",
+     "value": 0
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 0
+    }
+   ],
+   "fuel_type": "item",
+   "fuel_effectivity": 1,
+   "pollution": {
+    "pollution": -3.3333333333333334e-08,
+    "spores": 0
+   },
+   "fuel_categories": [
+    "nutrients"
+   ],
+   "localised_name": "Biochamber"
+  },
+  {
+   "name": "assembling-machine-1",
+   "icon_name": "icon.e.assembling-machine-1",
+   "icon_alt_name": "icon.i.assembling-machine-1",
+   "order": "z-a[assembling-machine-1]",
+   "type": "assembling-machine",
+   "next_upgrade": "assembling-machine-2",
+   "q_speed": [
+    {
+     "quality": "normal",
+     "value": 0.5
+    },
+    {
+     "quality": "uncommon",
+     "value": 0.65
+    },
+    {
+     "quality": "rare",
+     "value": 0.8
+    },
+    {
+     "quality": "epic",
+     "value": 0.95
+    },
+    {
+     "quality": "legendary",
+     "value": 1.25
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 0.5
+    }
+   ],
+   "module_inventory_size": 0,
+   "base_module_effects": {
+    "consumption": 0,
+    "speed": 0,
+    "productivity": 0,
+    "pollution": 0,
+    "quality": 0
+   },
+   "uses_module_effects": false,
+   "uses_beacon_effects": false,
+   "uses_surface_effects": true,
+   "allowed_effects": {
+    "consumption": true,
+    "speed": true,
+    "productivity": false,
+    "pollution": true,
+    "quality": false
+   },
+   "items_to_place_this": [
+    "assembling-machine-1"
+   ],
+   "crafting_categories": [
+    "crafting",
+    "advanced-crafting",
+    "parameters"
+   ],
+   "craftable_recipes": [
+    "copper-cable",
+    "electronic-circuit"
+   ],
+   "in_pipes": 0,
+   "in_pipe_filters": {},
+   "out_pipes": 0,
+   "out_pipe_filters": {},
+   "io_pipes": 0,
+   "io_pipe_filters": {},
+   "energy_usage": 1250,
+   "q_max_energy_usage": [
+    {
+     "quality": "normal",
+     "value": 75000
+    },
+    {
+     "quality": "uncommon",
+     "value": 75000
+    },
+    {
+     "quality": "rare",
+     "value": 75000
+    },
+    {
+     "quality": "epic",
+     "value": 75000
+    },
+    {
+     "quality": "legendary",
+     "value": 75000
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 75000
+    }
+   ],
+   "q_energy_production": [
+    {
+     "quality": "normal",
+     "value": 0
+    },
+    {
+     "quality": "uncommon",
+     "value": 0
+    },
+    {
+     "quality": "rare",
+     "value": 0
+    },
+    {
+     "quality": "epic",
+     "value": 0
+    },
+    {
+     "quality": "legendary",
+     "value": 0
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 0
+    }
+   ],
+   "fuel_type": "electricity",
+   "fuel_effectivity": 1,
+   "drain": 2500,
+   "pollution": {
+    "pollution": 8.88888888888889e-07,
+    "spores": 0
+   },
+   "localised_name": "Assembling machine 1"
+  },
+  {
+   "name": "assembling-machine-2",
+   "icon_name": "icon.e.assembling-machine-2",
+   "icon_alt_name": "icon.i.assembling-machine-2",
+   "order": "z-b[assembling-machine-2]",
+   "type": "assembling-machine",
+   "next_upgrade": "assembling-machine-3",
+   "q_speed": [
+    {
+     "quality": "normal",
+     "value": 0.75
+    },
+    {
+     "quality": "uncommon",
+     "value": 0.975
+    },
+    {
+     "quality": "rare",
+     "value": 1.2000000000000002
+    },
+    {
+     "quality": "epic",
+     "value": 1.4249999999999998
+    },
+    {
+     "quality": "legendary",
+     "value": 1.875
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 0.75
+    }
+   ],
+   "module_inventory_size": 2,
+   "base_module_effects": {
+    "consumption": 0,
+    "speed": 0,
+    "productivity": 0,
+    "pollution": 0,
+    "quality": 0
+   },
+   "uses_module_effects": true,
+   "uses_beacon_effects": true,
+   "uses_surface_effects": true,
+   "allowed_effects": {
+    "consumption": true,
+    "speed": true,
+    "productivity": true,
+    "pollution": true,
+    "quality": true
+   },
+   "items_to_place_this": [
+    "assembling-machine-2"
+   ],
+   "crafting_categories": [
+    "crafting",
+    "advanced-crafting",
+    "crafting-with-fluid",
+    "parameters"
+   ],
+   "craftable_recipes": [
+    "copper-cable",
+    "electronic-circuit"
+   ],
+   "in_pipes": 1,
+   "in_pipe_filters": {},
+   "out_pipes": 1,
+   "out_pipe_filters": {},
+   "io_pipes": 0,
+   "io_pipe_filters": {},
+   "energy_usage": 2500,
+   "q_max_energy_usage": [
+    {
+     "quality": "normal",
+     "value": 150000
+    },
+    {
+     "quality": "uncommon",
+     "value": 150000
+    },
+    {
+     "quality": "rare",
+     "value": 150000
+    },
+    {
+     "quality": "epic",
+     "value": 150000
+    },
+    {
+     "quality": "legendary",
+     "value": 150000
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 150000
+    }
+   ],
+   "q_energy_production": [
+    {
+     "quality": "normal",
+     "value": 0
+    },
+    {
+     "quality": "uncommon",
+     "value": 0
+    },
+    {
+     "quality": "rare",
+     "value": 0
+    },
+    {
+     "quality": "epic",
+     "value": 0
+    },
+    {
+     "quality": "legendary",
+     "value": 0
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 0
+    }
+   ],
+   "fuel_type": "electricity",
+   "fuel_effectivity": 1,
+   "drain": 5000,
+   "pollution": {
+    "pollution": 3.3333333333333335e-07,
+    "spores": 0
+   },
+   "localised_name": "Assembling machine 2"
+  },
+  {
+   "name": "centrifuge",
+   "icon_name": "icon.e.centrifuge",
+   "icon_alt_name": "icon.i.centrifuge",
+   "order": "z-f[centrifuge]",
+   "type": "assembling-machine",
+   "q_speed": [
+    {
+     "quality": "normal",
+     "value": 1
+    },
+    {
+     "quality": "uncommon",
+     "value": 1.3
+    },
+    {
+     "quality": "rare",
+     "value": 1.6
+    },
+    {
+     "quality": "epic",
+     "value": 1.9
+    },
+    {
+     "quality": "legendary",
+     "value": 2.5
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 1
+    }
+   ],
+   "module_inventory_size": 2,
+   "base_module_effects": {
+    "consumption": 0,
+    "speed": 0,
+    "productivity": 0,
+    "pollution": 0,
+    "quality": 0
+   },
+   "uses_module_effects": true,
+   "uses_beacon_effects": true,
+   "uses_surface_effects": true,
+   "allowed_effects": {
+    "consumption": true,
+    "speed": true,
+    "productivity": true,
+    "pollution": true,
+    "quality": true
+   },
+   "items_to_place_this": [
+    "centrifuge"
+   ],
+   "crafting_categories": [
+    "centrifuging",
+    "parameters"
+   ],
+   "craftable_recipes": [
+    "uranium-processing"
+   ],
+   "in_pipes": 0,
+   "in_pipe_filters": {},
+   "out_pipes": 0,
+   "out_pipe_filters": {},
+   "io_pipes": 0,
+   "io_pipe_filters": {},
+   "energy_usage": 5833.333333333333,
+   "q_max_energy_usage": [
+    {
+     "quality": "normal",
+     "value": 350000
+    },
+    {
+     "quality": "uncommon",
+     "value": 350000
+    },
+    {
+     "quality": "rare",
+     "value": 350000
+    },
+    {
+     "quality": "epic",
+     "value": 350000
+    },
+    {
+     "quality": "legendary",
+     "value": 350000
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 350000
+    }
+   ],
+   "q_energy_production": [
+    {
+     "quality": "normal",
+     "value": 0
+    },
+    {
+     "quality": "uncommon",
+     "value": 0
+    },
+    {
+     "quality": "rare",
+     "value": 0
+    },
+    {
+     "quality": "epic",
+     "value": 0
+    },
+    {
+     "quality": "legendary",
+     "value": 0
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 0
+    }
+   ],
+   "fuel_type": "electricity",
+   "fuel_effectivity": 1,
+   "drain": 11666.666666666666,
+   "pollution": {
+    "pollution": 1.9047619047619048e-07,
+    "spores": 0
+   },
+   "localised_name": "Centrifuge"
+  },
+  {
+   "name": "electromagnetic-plant",
+   "icon_name": "icon.e.electromagnetic-plant",
+   "icon_alt_name": "icon.i.electromagnetic-plant",
+   "order": "z-g[electromagnetic-plant]",
+   "type": "assembling-machine",
+   "q_speed": [
+    {
+     "quality": "normal",
+     "value": 2
+    },
+    {
+     "quality": "uncommon",
+     "value": 2.6
+    },
+    {
+     "quality": "rare",
+     "value": 3.2
+    },
+    {
+     "quality": "epic",
+     "value": 3.8
+    },
+    {
+     "quality": "legendary",
+     "value": 5
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 2
+    }
+   ],
+   "module_inventory_size": 5,
+   "base_module_effects": {
+    "consumption": 0,
+    "speed": 0,
+    "productivity": 0.5,
+    "pollution": 0,
+    "quality": 0
+   },
+   "uses_module_effects": true,
+   "uses_beacon_effects": true,
+   "uses_surface_effects": true,
+   "allowed_effects": {
+    "consumption": true,
+    "speed": true,
+    "productivity": true,
+    "pollution": true,
+    "quality": true
+   },
+   "items_to_place_this": [
+    "electromagnetic-plant"
+   ],
+   "crafting_categories": [
+    "electromagnetics",
+    "parameters"
+   ],
+   "craftable_recipes": [
+    "copper-cable",
+    "electronic-circuit"
+   ],
+   "in_pipes": 2,
+   "in_pipe_filters": {},
+   "out_pipes": 2,
+   "out_pipe_filters": {},
+   "io_pipes": 0,
+   "io_pipe_filters": {},
+   "energy_usage": 33333.333333333336,
+   "q_max_energy_usage": [
+    {
+     "quality": "normal",
+     "value": 2000000.0000000002
+    },
+    {
+     "quality": "uncommon",
+     "value": 2000000.0000000002
+    },
+    {
+     "quality": "rare",
+     "value": 2000000.0000000002
+    },
+    {
+     "quality": "epic",
+     "value": 2000000.0000000002
+    },
+    {
+     "quality": "legendary",
+     "value": 2000000.0000000002
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 2000000.0000000002
+    }
+   ],
+   "q_energy_production": [
+    {
+     "quality": "normal",
+     "value": 0
+    },
+    {
+     "quality": "uncommon",
+     "value": 0
+    },
+    {
+     "quality": "rare",
+     "value": 0
+    },
+    {
+     "quality": "epic",
+     "value": 0
+    },
+    {
+     "quality": "legendary",
+     "value": 0
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 0
+    }
+   ],
+   "fuel_type": "electricity",
+   "fuel_effectivity": 1,
+   "drain": 66666.66666666667,
+   "pollution": {
+    "pollution": 3.3333333333333334e-08,
+    "spores": 0
+   },
+   "localised_name": "Electromagnetic plant"
+  },
+  {
+   "name": "rocket-silo",
+   "icon_name": "icon.e.rocket-silo",
+   "icon_alt_name": "icon.i.rocket-silo",
+   "order": "z-a[rocket-silo]",
+   "type": "rocket-silo",
+   "q_speed": [
+    {
+     "quality": "normal",
+     "value": 1
+    },
+    {
+     "quality": "uncommon",
+     "value": 1.3
+    },
+    {
+     "quality": "rare",
+     "value": 1.6
+    },
+    {
+     "quality": "epic",
+     "value": 1.9
+    },
+    {
+     "quality": "legendary",
+     "value": 2.5
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 1
+    }
+   ],
+   "module_inventory_size": 4,
+   "base_module_effects": {
+    "consumption": 0,
+    "speed": 0,
+    "productivity": 0,
+    "pollution": 0,
+    "quality": 0
+   },
+   "uses_module_effects": true,
+   "uses_beacon_effects": true,
+   "uses_surface_effects": true,
+   "allowed_effects": {
+    "consumption": true,
+    "speed": true,
+    "productivity": true,
+    "pollution": true,
+    "quality": false
+   },
+   "items_to_place_this": [
+    "rocket-silo"
+   ],
+   "crafting_categories": [
+    "rocket-building",
+    "parameters"
+   ],
+   "craftable_recipes": [],
+   "in_pipes": 0,
+   "in_pipe_filters": {},
+   "out_pipes": 0,
+   "out_pipe_filters": {},
+   "io_pipes": 0,
+   "io_pipe_filters": {},
+   "energy_usage": 4166.666666666667,
+   "q_max_energy_usage": [
+    {
+     "quality": "normal",
+     "value": 3990000
+    },
+    {
+     "quality": "uncommon",
+     "value": 3990000
+    },
+    {
+     "quality": "rare",
+     "value": 3990000
+    },
+    {
+     "quality": "epic",
+     "value": 3990000
+    },
+    {
+     "quality": "legendary",
+     "value": 3990000
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 3990000
+    }
+   ],
+   "q_energy_production": [
+    {
+     "quality": "normal",
+     "value": 0
+    },
+    {
+     "quality": "uncommon",
+     "value": 0
+    },
+    {
+     "quality": "rare",
+     "value": 0
+    },
+    {
+     "quality": "epic",
+     "value": 0
+    },
+    {
+     "quality": "legendary",
+     "value": 0
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 0
+    }
+   ],
+   "fuel_type": "electricity",
+   "fuel_effectivity": 1,
+   "drain": 8333.333333333334,
+   "pollution": {
+    "pollution": 0,
+    "spores": 0
+   },
+   "localised_name": "Rocket silo"
+  },
+  {
+   "name": "character",
+   "icon_name": "icon.e.character",
+   "icon_alt_name": "icon.i.character",
+   "order": "a",
+   "type": "character",
+   "speed": 0.5,
+   "module_inventory_size": 0,
+   "items_to_place_this": [],
+   "crafting_categories": [
+    "crafting",
+    "hand-crafting"
+   ],
+   "resource_categories": [
+    "basic-solid"
+   ],
+   "in_pipes": 0,
+   "in_pipe_filters": {},
+   "out_pipes": 0,
+   "out_pipe_filters": {},
+   "io_pipes": 0,
+   "io_pipe_filters": {},
+   "energy_usage": 0,
+   "q_max_energy_usage": [
+    {
+     "quality": "normal",
+     "value": 0
+    },
+    {
+     "quality": "uncommon",
+     "value": 0
+    },
+    {
+     "quality": "rare",
+     "value": 0
+    },
+    {
+     "quality": "epic",
+     "value": 0
+    },
+    {
+     "quality": "legendary",
+     "value": 0
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 0
+    }
+   ],
+   "q_energy_production": [
+    {
+     "quality": "normal",
+     "value": 0
+    },
+    {
+     "quality": "uncommon",
+     "value": 0
+    },
+    {
+     "quality": "rare",
+     "value": 0
+    },
+    {
+     "quality": "epic",
+     "value": 0
+    },
+    {
+     "quality": "legendary",
+     "value": 0
+    },
+    {
+     "quality": "quality-unknown",
+     "value": 0
+    }
+   ],
+   "fuel_type": "void",
+   "fuel_effectivity": 1,
+   "pollution": {},
+   "localised_name": "Character"
+  }
+ ],
+ "recipes": [
+  {
+   "name": "iron-plate",
+   "icon_name": "icon.r.iron-plate",
+   "icon_alt_name": "icon.i.iron-plate",
+   "enabled": true,
+   "category": "smelting",
+   "additional_categories": {},
+   "crafting_categories": [
+    "smelting"
+   ],
+   "energy": 3.2,
+   "order": "a[smelting]-a[iron-plate]",
+   "subgroup": "raw-material",
+   "maximum_productivity": 3,
+   "hide_from_player_crafting": false,
+   "allowed_effects": {
+    "consumption": true,
+    "speed": true,
+    "productivity": true,
+    "pollution": true,
+    "quality": true
+   },
+   "ingredients": [
+    {
+     "name": "iron-ore",
+     "type": "item",
+     "amount": 1
+    }
+   ],
+   "products": [
+    {
+     "name": "iron-plate",
+     "type": "item",
+     "amount": 1,
+     "p_amount": 1
+    }
+   ],
+   "localised_name": "Iron plate"
+  },
+  {
+   "name": "copper-plate",
+   "icon_name": "icon.r.copper-plate",
+   "icon_alt_name": "icon.i.copper-plate",
+   "enabled": true,
+   "category": "smelting",
+   "additional_categories": {},
+   "crafting_categories": [
+    "smelting"
+   ],
+   "energy": 3.2,
+   "order": "a[smelting]-b[copper-plate]",
+   "subgroup": "raw-material",
+   "maximum_productivity": 3,
+   "hide_from_player_crafting": false,
+   "allowed_effects": {
+    "consumption": true,
+    "speed": true,
+    "productivity": true,
+    "pollution": true,
+    "quality": true
+   },
+   "ingredients": [
+    {
+     "name": "copper-ore",
+     "type": "item",
+     "amount": 1
+    }
+   ],
+   "products": [
+    {
+     "name": "copper-plate",
+     "type": "item",
+     "amount": 1,
+     "p_amount": 1
+    }
+   ],
+   "localised_name": "Copper plate"
+  },
+  {
+   "name": "copper-cable",
+   "icon_name": "icon.r.copper-cable",
+   "icon_alt_name": "icon.i.copper-cable",
+   "enabled": false,
+   "category": "crafting",
+   "additional_categories": [
+    "electromagnetics"
+   ],
+   "crafting_categories": [
+    "crafting",
+    "electromagnetics"
+   ],
+   "energy": 0.5,
+   "order": "a[basic-intermediates]-c[copper-cable]",
+   "subgroup": "intermediate-product",
+   "maximum_productivity": 3,
+   "hide_from_player_crafting": false,
+   "allowed_effects": {
+    "consumption": true,
+    "speed": true,
+    "productivity": true,
+    "pollution": true,
+    "quality": true
+   },
+   "ingredients": [
+    {
+     "name": "copper-plate",
+     "type": "item",
+     "amount": 1
+    }
+   ],
+   "products": [
+    {
+     "name": "copper-cable",
+     "type": "item",
+     "amount": 2,
+     "p_amount": 2
+    }
+   ],
+   "localised_name": "Copper cable"
+  },
+  {
+   "name": "electronic-circuit",
+   "icon_name": "icon.r.electronic-circuit",
+   "icon_alt_name": "icon.i.electronic-circuit",
+   "enabled": false,
+   "category": "crafting",
+   "additional_categories": [
+    "electromagnetics"
+   ],
+   "crafting_categories": [
+    "crafting",
+    "electromagnetics"
+   ],
+   "energy": 0.5,
+   "order": "b[circuits]-a[electronic-circuit]",
+   "subgroup": "intermediate-product",
+   "maximum_productivity": 3,
+   "hide_from_player_crafting": false,
+   "allowed_effects": {
+    "consumption": true,
+    "speed": true,
+    "productivity": true,
+    "pollution": true,
+    "quality": true
+   },
+   "ingredients": [
+    {
+     "name": "iron-plate",
+     "type": "item",
+     "amount": 1
+    },
+    {
+     "name": "copper-cable",
+     "type": "item",
+     "amount": 3
+    }
+   ],
+   "products": [
+    {
+     "name": "electronic-circuit",
+     "type": "item",
+     "amount": 1,
+     "p_amount": 1
+    }
+   ],
+   "localised_name": "Electronic circuit"
+  },
+  {
+   "name": "uranium-processing",
+   "icon_name": "icon.r.uranium-processing",
+   "icon_alt_name": "icon.i.uranium-235",
+   "enabled": false,
+   "category": "centrifuging",
+   "additional_categories": {},
+   "crafting_categories": [
+    "centrifuging"
+   ],
+   "energy": 12,
+   "order": "a[uranium-processing]-a[uranium-processing]",
+   "subgroup": "uranium-processing",
+   "maximum_productivity": 3,
+   "hide_from_player_crafting": false,
+   "allowed_effects": {
+    "consumption": true,
+    "speed": true,
+    "productivity": true,
+    "pollution": true,
+    "quality": true
+   },
+   "ingredients": [
+    {
+     "name": "uranium-ore",
+     "type": "item",
+     "amount": 10
+    }
+   ],
+   "products": [
+    {
+     "name": "uranium-235",
+     "type": "item",
+     "amount": 0.007000000000000001,
+     "p_amount": 0.007000000000000001
+    },
+    {
+     "name": "uranium-238",
+     "type": "item",
+     "amount": 0.993,
+     "p_amount": 0.993
+    }
+   ],
+   "localised_name": "Uranium processing"
+  }
+ ],
+ "resources": [
+  {
+   "name": "copper-ore",
+   "resource_category": "basic-solid",
+   "mining_time": 1,
+   "products": [
+    {
+     "name": "copper-ore",
+     "type": "item",
+     "amount": 1,
+     "p_amount": 1
+    }
+   ],
+   "localised_name": "Copper ore"
+  },
+  {
+   "name": "iron-ore",
+   "resource_category": "basic-solid",
+   "mining_time": 1,
+   "products": [
+    {
+     "name": "iron-ore",
+     "type": "item",
+     "amount": 1,
+     "p_amount": 1
+    }
+   ],
+   "localised_name": "Iron ore"
+  },
+  {
+   "name": "uranium-ore",
+   "resource_category": "basic-solid",
+   "mining_time": 2,
+   "required_fluid": "sulfuric-acid",
+   "fluid_amount": 1,
+   "products": [
+    {
+     "name": "uranium-ore",
+     "type": "item",
+     "amount": 1,
+     "p_amount": 1
+    }
+   ],
+   "localised_name": "Uranium ore"
+  }
+ ],
+ "water_resources": [
+  {
+   "name": "water",
+   "resource_category": "<<foreman_resource_category_water_tile>>",
+   "mining_time": 1,
+   "products": [
+    {
+     "name": "water",
+     "type": "fluid",
+     "amount": 60,
+     "temperature": 15
+    }
+   ],
+   "localised_name": "Water"
+  }
+ ],
+ "crafting_category_machines": {
+  "crafting": [
+   "assembling-machine-1",
+   "assembling-machine-2"
+  ],
+  "electromagnetics": [
+   "electromagnetic-plant"
+  ],
+  "smelting": [
+   "stone-furnace"
+  ],
+  "centrifuging": [
+   "centrifuge"
+  ]
+ }
+}
