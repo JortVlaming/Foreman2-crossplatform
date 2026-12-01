@@ -28,7 +28,9 @@ namespace Foreman.WinForms {
         }
 
         public DColor BackColor { get; set; } = DColor.White;
-        public int DeviceDpi => (int)Math.Round(96 * RenderScaling);
+        /// <summary>Graph/text coordinates are in 96-DPI logical units regardless of monitor scaling
+        /// (Avalonia handles scaling), so this always reports 96. Saves from high-DPI Windows are rescaled on load.</summary>
+        public int DeviceDpi => 96;
         public double RenderScaling => Avalonia.Controls.TopLevel.GetTopLevel(this)?.RenderScaling ?? 1.0;
 
         public new int Width => (int)Bounds.Width;

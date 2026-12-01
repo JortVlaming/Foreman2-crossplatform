@@ -1,0 +1,58 @@
+# Foreman 2 — native Linux port
+
+A native Linux build of [Foreman 2](https://github.com/DanielKote/Foreman2), the Factorio production-chain planner.
+The original is a Windows-only WinForms app. This port runs natively on X11 and Wayland (via XWayland) with no Wine.
+
+- **Core** (`src/Foreman.Core`): the original preset loading, OrTools solver, models and save format, nearly unchanged.
+  Your existing `.fjson` graphs and presets load as-is, and the solver gives the same results.
+  The core keeps its original test suite (150 tests).
+- **UI** (`src/Foreman.App`): a rebuild on [Avalonia](https://avaloniaui.net/) 11.3.
+  The graph canvas reuses the original drawing code on a small GDI-on-SkiaSharp compatibility layer, so it looks and behaves like the Windows version.
+
+Based on upstream **v2.4.0**. Bundled presets: *Factorio 2.0 Vanilla* and *Factorio 2.0 Space Age*.
+
+## Install
+
+Requires the .NET 10 SDK to build. The installed app is self-contained and needs no .NET runtime.
+
+```bash
+./install.sh            # builds + installs to ~/.local/share/foreman2, adds "Foreman 2" to the app menu and a `foreman2` command
+./install.sh --uninstall  # removes menu entry / command (keeps your presets & graphs)
+```
+
+Options: `--prefix DIR` installs elsewhere. `--no-desktop` skips the menu entry, icon and `.fjson` file association.
+
+Run from source instead:
+
+```bash
+cd src/Foreman.App && dotnet run
+```
+
+## Where things live
+
+| What | Where |
+|---|---|
+| Program, bundled + imported presets (`Presets/`), saved graphs (`Saved Graphs/`), `errorlog.txt` | install dir (default `~/.local/share/foreman2`) |
+| Settings | `~/.config/foreman2/settings.json` |
+
+Re-running `install.sh` updates the program files only. It never deletes imported presets or saved graphs.
+
+## Importing presets for modded games
+
+*Settings → Import Preset* runs your Linux Factorio install headlessly with the bundled export mod, the same way the Windows version does.
+Steam (native and Flatpak) installs and standalone tarball installs are supported.
+
+## Tests
+
+```bash
+cd tests/Foreman.Core.Tests && dotnet test
+```
+
+## Notes / differences from the Windows build
+
+- Dark mode switches the whole UI to Avalonia's dark theme, not just the colour swap used on Windows.
+- Developer aid: `FOREMAN_AUTOSHOT="/abs/out.png;20000"` renders the window to a PNG after the delay and exits. `FOREMAN_DEBUG_ACTION=<name>` runs a registered debug action first. See `PORTING.md`.
+
+## License
+
+The original license applies (`LICENSE.md`). Foreman © Nick Powell (2014) and Daniel Kote (2021).
