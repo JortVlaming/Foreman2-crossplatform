@@ -42,7 +42,9 @@ Re-running `install.sh` updates the program files only. It never deletes importe
 *Settings → Import Preset* runs your Linux Factorio install headlessly with the bundled export mod, the same way the Windows version does.
 Steam (native, Flatpak, Snap) and standalone tarball installs are detected. Each run happens in a temporary sandbox, so your `~/.factorio` mods and settings are never modified.
 
-**Known limitation:** the bundled export mod (inherited from upstream) targets Factorio **2.0**. On Factorio **2.1** the export stops partway with Lua errors (renamed prototype fields such as `category` → `categories`), and Foreman shows a clear message instead. The bundled Vanilla and Space Age presets work regardless.
+**Supported Factorio versions:** the export mod works on Factorio **2.0** and **2.1**. It detects the modding API at runtime, so the same mod handles both: in 2.1, recipes with several `categories`, items with several `fuel_categories`, the new product probabilities, generator and offshore-pump getters, and the new quality roll (`chain_probability`, per-quality module effects). Imports have been tested end to end on Factorio 2.1.25 (vanilla + Space Age). The 2.0 code path was reviewed but not re-run against a 2.0 install. Presets exported by older Foreman versions still load. Foreman only suggests regenerating them.
+
+Known gaps on 2.1: Foreman doesn't model the new 2.1 recipe features (per-product `quality_min`/`quality_max`/`quality_change`, ingredient quality, negative quality effects). Mods that are not yet updated for 2.1 will fail to load in Factorio itself, so the import fails too.
 
 ## Tests
 
