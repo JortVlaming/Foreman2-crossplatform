@@ -336,7 +336,7 @@ namespace Foreman {
                                         FinalizeNodePosition(newNodeId);
                                     }
                                 };
-                                itemChooser.PanelClosed += (oo, e) => { SubwindowOpen = false; };
+                                itemChooser.PanelClosed += (oo, e) => { SubwindowOpen = false; DisposeLinkDrag(); Graph.UpdateNodeStates(false); Invalidate(); };
                                 itemChooser.Show();
                                 itemChooser = null;
                             } finally {
@@ -377,7 +377,7 @@ namespace Foreman {
                                     newNodeId = Session.Editor.CreatePlantNode(plantFromChooser, dqChooser, newLocation);
                                     FinalizeNodePosition(newNodeId);
                                 };
-                                itemChooser.PanelClosed += (oo, e) => { SubwindowOpen = false; };
+                                itemChooser.PanelClosed += (oo, e) => { SubwindowOpen = false; DisposeLinkDrag(); Graph.UpdateNodeStates(false); Invalidate(); };
                                 itemChooser.Show();
                                 itemChooser = null;
                             } finally {
