@@ -4,7 +4,13 @@ namespace Foreman.DataCaching.DataTypes {
     public interface IQuality : IDataObjectBase {
         IQuality? NextQuality { get; }
         IQuality? PrevQuality { get; }
+        /// <summary>Probability (times the quality effect) that a craft of this quality is upgraded one step.</summary>
         double NextProbability { get; }
+        /// <summary>
+        /// Probability of a further upgrade after a craft was already upgraded to this quality.
+        /// Factorio 2.1 chain_probability; equals <see cref="NextProbability"/> for 2.0 presets.
+        /// </summary>
+        double ChainProbability { get; }
 
         bool IsMissing { get; }
 
@@ -20,6 +26,7 @@ namespace Foreman.DataCaching.DataTypes {
         public IQuality? NextQuality { get; internal set; }
         public IQuality? PrevQuality { get; internal set; }
         public double NextProbability { get; set; }
+        public double ChainProbability { get; set; }
 
         public bool IsMissing { get; private set; }
 
@@ -38,6 +45,7 @@ namespace Foreman.DataCaching.DataTypes {
             IsMissing = isMissing;
 
             NextProbability = 0;
+            ChainProbability = 0;
             NextQuality = null;
             PrevQuality = null;
 

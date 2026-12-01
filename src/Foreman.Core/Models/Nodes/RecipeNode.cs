@@ -335,7 +335,8 @@ namespace Foreman {
                         while (currentStep < MaxQualitySteps && currentProduct.Quality is IQuality stepQuality && stepQuality.NextQuality is IQuality nextQuality) {
                             currentStep++;
                             ItemQualityPair lastProduct = currentProduct;
-                            currentMultiplier *= stepQuality.NextProbability;
+                            //first step: chance to leave the recipe quality; further steps: chance to keep upgrading (2.1 chain_probability)
+                            currentMultiplier *= currentStep == 2 ? stepQuality.NextProbability : stepQuality.ChainProbability;
                             currentProduct = new ItemQualityPair(item, nextQuality);
                             if (currentMultiplier == 0)
                                 break;

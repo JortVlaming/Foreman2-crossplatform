@@ -74,7 +74,7 @@ namespace Foreman.DataCaching {
                 else {
                     var foundFile = files.FirstOrDefault(f => Regex.IsMatch(Path.GetFileName(f).ToLowerInvariant(), string.Format(CultureInfo.InvariantCulture, "{0}_{1}.zip", mod.Key, versionMatch)));
                     if (foundFile == null) {
-                        if (!string.Equals(mod.Key, "core", StringComparison.OrdinalIgnoreCase) && !string.Equals(mod.Key, "base", StringComparison.OrdinalIgnoreCase) && !string.Equals(mod.Key, "elevated-rails", StringComparison.OrdinalIgnoreCase) && !string.Equals(mod.Key, "quality", StringComparison.OrdinalIgnoreCase) && !string.Equals(mod.Key, "space-age", StringComparison.OrdinalIgnoreCase))
+                        if (!IsBuiltInMod(mod.Key, dataPath))
                             return false;
                         continue;
                     }
@@ -98,13 +98,24 @@ namespace Foreman.DataCaching {
                     }
                 }
             }
-            folderLinks.Add("__core__", Path.Combine(dataPath, "core"));
-            folderLinks.Add("__base__", Path.Combine(dataPath, "base"));
-            folderLinks.Add("__elevated-rails__", Path.Combine(dataPath, "elevated-rails"));
-            folderLinks.Add("__quality__", Path.Combine(dataPath, "quality"));
-            folderLinks.Add("__space-age__", Path.Combine(dataPath, "space-age"));
+            foreach (string builtInMod in KnownBuiltInMods)
+                folderLinks.TryAdd("__" + builtInMod + "__", Path.Combine(dataPath, builtInMod));
+            //any other mod shipped in the install's data folder (e.g. "recycler", added in Factorio 2.1)
+            if (Directory.Exists(dataPath))
+                foreach (string dir in Directory.GetDirectories(dataPath))
+                    if (File.Exists(Path.Combine(dir, "info.json")))
+                        folderLinks.TryAdd("__" + Path.GetFileName(dir).ToLowerInvariant() + "__", dir);
 
             return true;
+        }
+
+        private static readonly string[] KnownBuiltInMods = ["core", "base", "elevated-rails", "quality", "space-age"];
+
+        /// <summary>Mods that ship with Factorio (in its data folder) rather than in the mods folder.</summary>
+        internal static bool IsBuiltInMod(string modName, string dataPath) {
+            if (KnownBuiltInMods.Contains(modName, StringComparer.OrdinalIgnoreCase))
+                return true;
+            return !string.IsNullOrEmpty(dataPath) && File.Exists(Path.Combine(dataPath, modName, "info.json"));
         }
 
         public async Task<bool> CreateIconCache(JsonObject iconJObject, string cachePath, IProgress<KeyValuePair<int, string>> progress, int startingPercent, int endingPercent, CancellationToken token) {

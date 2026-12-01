@@ -128,6 +128,9 @@ namespace Foreman.DataCaching.Loading {
             quality.BeaconPowerMultiplier = beaconPowerMult;
             quality.MiningDrillResourceDrainMultiplier = miningDrillResDrainMult;
             quality.NextProbability = PresetJson.GetDouble(objJsonNode, "next_probability") ?? 0;
+            //Factorio 2.1 splits the roll: next_probability for the first step, chain_probability for every further step.
+            //Older exports (2.0) only have next_probability, which 2.0 used for both.
+            quality.ChainProbability = PresetJson.GetDouble(objJsonNode, "chain_probability") ?? quality.NextProbability;
 
             if (quality.NextProbability != 0 && PresetJson.GetString(objJsonNode, "next") is string next)
                 _session.NextQualities.Add(quality, next);
@@ -239,16 +242,19 @@ namespace Foreman.DataCaching.Loading {
             item.Weight = weight;
             item.IngredientToWeightCoefficient = ingredientToWeightCoeff;
 
-            if (PresetJson.GetString(objJsonNode, "fuel_category") is string fuelCategory &&
+            if (CollectItemFuelCategories(objJsonNode) is { Count: > 0 } fuelCategories &&
                 PresetJson.GetDouble(objJsonNode, "fuel_value") is double fuelValue &&
                 fuelValue > 0) //factorio eliminates any 0fuel value fuel from the list (checked)
             {
                 item.FuelValue = fuelValue;
                 item.PollutionMultiplier = PresetJson.GetDouble(objJsonNode, "fuel_emissions_multiplier") ?? 1;
 
-                if (!_session.FuelCategories.ContainsKey(fuelCategory))
-                    _session.FuelCategories.Add(fuelCategory, []);
-                _session.FuelCategories[fuelCategory].Add(item);
+                foreach (string fuelCategory in fuelCategories) {
+                    if (!_session.FuelCategories.TryGetValue(fuelCategory, out var categoryItems))
+                        _session.FuelCategories.Add(fuelCategory, categoryItems = []);
+                    if (!categoryItems.Contains(item))
+                        categoryItems.Add(item);
+                }
             }
             if (PresetJson.GetString(objJsonNode, "burnt_result") is string burntResult)
                 _session.BurnResults.Add(item, burntResult);
@@ -260,6 +266,20 @@ namespace Foreman.DataCaching.Loading {
             }
 
             _store.Items.Add(item.Name, item);
+        }
+
+        /// <summary>
+        /// Fuel categories of an exported item: "fuel_categories" (export v2+, Factorio 2.1 items can have several)
+        /// or the single "fuel_category" of older exports.
+        /// </summary>
+        internal static List<string> CollectItemFuelCategories(JsonNode objJsonNode) {
+            var categories = new List<string>();
+            foreach (string category in PresetJson.EnumerateStrings(objJsonNode, "fuel_categories"))
+                if (!string.IsNullOrEmpty(category) && !categories.Contains(category))
+                    categories.Add(category);
+            if (categories.Count == 0 && PresetJson.GetString(objJsonNode, "fuel_category") is string single && !string.IsNullOrEmpty(single))
+                categories.Add(single);
+            return categories;
         }
 
         internal void ProcessBurnItem(ItemPrototype item) {
@@ -315,11 +335,23 @@ namespace Foreman.DataCaching.Loading {
             else if (PresetJson.GetString(objJsonNode, "icon_alt_name") is string iconAltName && iconCache.TryGetValue(iconAltName, out var icpAlt))
                 module.SetIconAndColor(icpAlt);
 
-            module.SpeedBonus = Math.Round((PresetJson.GetDouble(objJsonNode, "module_effects", "speed") ?? default) * 1000, 0, MidpointRounding.AwayFromZero) / 1000;
-            module.ProductivityBonus = Math.Round((PresetJson.GetDouble(objJsonNode, "module_effects", "productivity") ?? default) * 1000, 0, MidpointRounding.AwayFromZero) / 1000;
-            module.ConsumptionBonus = Math.Round((PresetJson.GetDouble(objJsonNode, "module_effects", "consumption") ?? default) * 1000, 0, MidpointRounding.AwayFromZero) / 1000;
-            module.PollutionBonus = Math.Round((PresetJson.GetDouble(objJsonNode, "module_effects", "pollution") ?? default) * 1000, 0, MidpointRounding.AwayFromZero) / 1000;
-            module.QualityBonus = Math.Round((PresetJson.GetDouble(objJsonNode, "module_effects", "quality") ?? default) * 1000, 0, MidpointRounding.AwayFromZero) / 1000;
+            module.SpeedBonus = RoundModuleEffect(PresetJson.GetDouble(objJsonNode, "module_effects", "speed"));
+            module.ProductivityBonus = RoundModuleEffect(PresetJson.GetDouble(objJsonNode, "module_effects", "productivity"));
+            module.ConsumptionBonus = RoundModuleEffect(PresetJson.GetDouble(objJsonNode, "module_effects", "consumption"));
+            module.PollutionBonus = RoundModuleEffect(PresetJson.GetDouble(objJsonNode, "module_effects", "pollution"));
+            module.QualityBonus = RoundModuleEffect(PresetJson.GetDouble(objJsonNode, "module_effects", "quality"));
+
+            //export v2+ (Factorio 2.1): the game's own effect values per module quality
+            foreach (JsonNode qEffects in PresetJson.EnumerateArray(objJsonNode, "q_module_effects")) {
+                if (PresetJson.GetString(qEffects, "quality") is not string qualityName || !_store.Qualities.TryGetValue(qualityName, out var quality))
+                    continue;
+                module.SetQualityEffects(quality.Level, new ModuleEffects(
+                    RoundModuleEffect(PresetJson.GetDouble(qEffects, "speed")),
+                    RoundModuleEffect(PresetJson.GetDouble(qEffects, "productivity")),
+                    RoundModuleEffect(PresetJson.GetDouble(qEffects, "consumption")),
+                    RoundModuleEffect(PresetJson.GetDouble(qEffects, "pollution")),
+                    RoundModuleEffect(PresetJson.GetDouble(qEffects, "quality_effect"))));
+            }
 
             module.Tier = tier;
 
@@ -331,6 +363,10 @@ namespace Foreman.DataCaching.Loading {
 
             _store.Modules.Add(module.Name, module);
         }
+
+        /// <summary>Module effects are floats in Factorio; 2.1 uses a 0.01% resolution (2.0: 1%), so round to 1e-4.</summary>
+        internal static double RoundModuleEffect(double? value) =>
+            Math.Round((value ?? default) * 10000, 0, MidpointRounding.AwayFromZero) / 10000;
 
         internal void ProcessRecipe(JsonNode objJsonNode, Dictionary<string, IconColorPair> iconCache) {
             if (PresetJson.GetString(objJsonNode, "name") is not string name ||

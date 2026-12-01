@@ -448,8 +448,8 @@ namespace Foreman {
                 string failureMessage = resultString.Contains("temp-save.zip does not exist", StringComparison.Ordinal)
                     ? "Foreman export could not finish because Factorio could not load the test save (temp-save.zip). " +
                       "The save may not have been created in the previous step; " + env.LogHint + " for crashes or errors."
-                    : exportScriptApiError && importFactorioVersion is { } v && (v.Major > 2 || v.Minor > 0)
-                    ? "Foreman export could not be completed - Foreman's export script is not compatible with the modding API of Factorio " + v + " yet (only Factorio 2.0.x is supported). " + env.LogHint + " for details."
+                    : exportScriptApiError && importFactorioVersion is { } v && (v.Major > 2 || v.Minor > 1)
+                    ? "Foreman export could not be completed - Foreman's export script is not compatible with the modding API of Factorio " + v + " yet (Factorio 2.0.x and 2.1.x are supported). " + env.LogHint + " for details."
                     : "Foreman export could not be completed - possible mod conflict detected. Please run Factorio and ensure it can successfully load to menu before retrying.";
                 UserMessages.Show(failureMessage);
                 ErrorLogging.LogLine("Foreman export failed partway. Consult errorExporting.json for full output (and search for <<<END-EXPORT-P1>>> or <<<END-EXPORT-P2>>>, at least one of which is missing)");

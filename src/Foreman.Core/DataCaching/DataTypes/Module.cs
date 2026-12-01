@@ -30,6 +30,9 @@ namespace Foreman.DataCaching.DataTypes {
         bool IsMissing { get; }
     }
 
+    /// <summary>Module effects at one quality level, as reported by the game.</summary>
+    public readonly record struct ModuleEffects(double Speed, double Productivity, double Consumption, double Pollution, double Quality);
+
     public class ModulePrototype : DataObjectBasePrototype, IModule {
         public IReadOnlyCollection<IRecipe> Recipes => _recipes;
         public IReadOnlyCollection<IAssembler> Assemblers => _assemblers;
@@ -43,11 +46,16 @@ namespace Foreman.DataCaching.DataTypes {
         public double GetPolutionBonus(IQuality quality) { return GetPolutionBonus(quality.Level); }
         public double GetQualityBonus(IQuality quality) { return GetQualityBonus(quality.Level); }
 
-        public double GetSpeedBonus(int qualityLevel = 0) { return SpeedBonus <= 0 || qualityLevel == 0 ? SpeedBonus : Math.Truncate(SpeedBonus * (1 + (qualityLevel * 0.3)) * 100) / 100; }
-        public double GetProductivityBonus(int qualityLevel = 0) { return ProductivityBonus <= 0 || qualityLevel == 0 ? ProductivityBonus : Math.Truncate(ProductivityBonus * (1 + (qualityLevel * 0.3)) * 100) / 100; }
-        public double GetConsumptionBonus(int qualityLevel = 0) { return ConsumptionBonus >= 0 || qualityLevel == 0 ? ConsumptionBonus : Math.Truncate(ConsumptionBonus * (1 + (qualityLevel * 0.3)) * 100) / 100; }
-        public double GetPolutionBonus(int qualityLevel = 0) { return PollutionBonus >= 0 || qualityLevel == 0 ? PollutionBonus : Math.Truncate(PollutionBonus * (1 + (qualityLevel * 0.3)) * 100) / 100; }
-        public double GetQualityBonus(int qualityLevel = 0) { return QualityBonus <= 0 || qualityLevel == 0 ? QualityBonus : Math.Truncate(QualityBonus * (1 + (qualityLevel * 0.3)) * 100) / 100; }
+        //exported per-quality values (Factorio 2.1+) win; otherwise the Factorio 2.0 rule: beneficial effects scale by +30% per level, truncated to 1%
+        public double GetSpeedBonus(int qualityLevel = 0) { return _qualityEffects.TryGetValue(qualityLevel, out var e) ? e.Speed : SpeedBonus <= 0 || qualityLevel == 0 ? SpeedBonus : Math.Truncate(SpeedBonus * (1 + (qualityLevel * 0.3)) * 100) / 100; }
+        public double GetProductivityBonus(int qualityLevel = 0) { return _qualityEffects.TryGetValue(qualityLevel, out var e) ? e.Productivity : ProductivityBonus <= 0 || qualityLevel == 0 ? ProductivityBonus : Math.Truncate(ProductivityBonus * (1 + (qualityLevel * 0.3)) * 100) / 100; }
+        public double GetConsumptionBonus(int qualityLevel = 0) { return _qualityEffects.TryGetValue(qualityLevel, out var e) ? e.Consumption : ConsumptionBonus >= 0 || qualityLevel == 0 ? ConsumptionBonus : Math.Truncate(ConsumptionBonus * (1 + (qualityLevel * 0.3)) * 100) / 100; }
+        public double GetPolutionBonus(int qualityLevel = 0) { return _qualityEffects.TryGetValue(qualityLevel, out var e) ? e.Pollution : PollutionBonus >= 0 || qualityLevel == 0 ? PollutionBonus : Math.Truncate(PollutionBonus * (1 + (qualityLevel * 0.3)) * 100) / 100; }
+        public double GetQualityBonus(int qualityLevel = 0) { return _qualityEffects.TryGetValue(qualityLevel, out var e) ? e.Quality : QualityBonus <= 0 || qualityLevel == 0 ? QualityBonus : Math.Truncate(QualityBonus * (1 + (qualityLevel * 0.3)) * 100) / 100; }
+
+        private readonly Dictionary<int, ModuleEffects> _qualityEffects = [];
+        /// <summary>Sets the game-reported effects for one quality level (first value per level wins).</summary>
+        internal void SetQualityEffects(int qualityLevel, ModuleEffects effects) => _qualityEffects.TryAdd(qualityLevel, effects);
 
         public double SpeedBonus { get; internal set; }
         public double ProductivityBonus { get; internal set; }

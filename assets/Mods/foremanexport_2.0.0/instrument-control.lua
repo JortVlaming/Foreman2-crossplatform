@@ -2,7 +2,29 @@ local etable = {}
 local qualityEnabled = 0
 
 -- Keep in sync with PresetExportFormat.CurrentVersion in Foreman (C#).
-local FOREMAN_EXPORT_VERSION = 1
+-- 2: optional chain_probability (qualities), q_module_effects (modules) and fuel_categories (items).
+local FOREMAN_EXPORT_VERSION = 2
+
+-- This one script serves Factorio 2.0 and 2.1+. Where the modding API differs we use feature detection:
+-- reading a key a LuaObject does not have raises an error, so probe with pcall and fall back to the 2.0 member.
+local function has_member(obj, key)
+	return (pcall(function() return obj[key] end))
+end
+
+-- Reads obj[key]; nil if the member does not exist in this API version.
+local function try_read(obj, key)
+	local ok, value = pcall(function() return obj[key] end)
+	if ok then return value end
+	return nil
+end
+
+-- Calls obj.method(...) if the method exists (and accepts this object); nil otherwise.
+local function try_call(obj, method, ...)
+	local args = {...}
+	local ok, value = pcall(function() return obj[method](table.unpack(args)) end)
+	if ok then return value end
+	return nil
+end
 
 
 localindex = 0
@@ -14,6 +36,18 @@ local function ExportLocalisedString(lstring, index)
 	localised_print('<#~#>')
 	localised_print(lstring)
 	localised_print('<#~#>')
+end
+
+-- Value of the (normal quality) getter method if it exists and returns something, else of the old attribute.
+local function ReadWithFallback(obj, getter, attribute)
+	local value = nil
+	if has_member(obj, getter) then
+		value = try_call(obj, getter)
+	end
+	if value == nil then
+		value = try_read(obj, attribute)
+	end
+	return value
 end
 
 local function ProcessTemperature(temperature)
@@ -85,15 +119,36 @@ local function ProcessIngredientList(ingredients)
 		tingredient['name'] = ingredient.name
 		tingredient['type'] = ingredient.type
 		tingredient['amount'] = ingredient.amount
-		if ingredient.type == 'fluid' and ingredient.minimum_temperature ~= nil then
-			tingredient['minimum_temperature'] = ProcessTemperature(ingredient.minimum_temperature)
+		-- 2.1 reports a single 'temperature' instead of minimum/maximum when both are equal.
+		local min_temp = ingredient.minimum_temperature
+		local max_temp = ingredient.maximum_temperature
+		if min_temp == nil and max_temp == nil and ingredient.temperature ~= nil then
+			min_temp = ingredient.temperature
+			max_temp = ingredient.temperature
 		end
-		if ingredient.type == 'fluid' and ingredient.maximum_temperature ~= nil then
-			tingredient['maximum_temperature'] = ProcessTemperature(ingredient.maximum_temperature)
+		if ingredient.type == 'fluid' and min_temp ~= nil then
+			tingredient['minimum_temperature'] = ProcessTemperature(min_temp)
+		end
+		if ingredient.type == 'fluid' and max_temp ~= nil then
+			tingredient['maximum_temperature'] = ProcessTemperature(max_temp)
 		end
 		table.insert(ingredientlist, tingredient)
 	end
 	return ingredientlist
+end
+
+-- Expected fraction of crafts that yield a product.
+-- 2.0: 'probability'. 2.1: 'independent_probability' times the width of the 'shared_probability' roll range
+-- (same as util.product_amount / ItemProductPrototype::getExpectedNormalAmount).
+local function ProductProbability(product)
+	local probability = product.probability
+	if probability == nil then probability = product.independent_probability end
+	if probability == nil then probability = 1 end
+	local shared = product.shared_probability
+	if shared ~= nil and shared.min ~= nil and shared.max ~= nil then
+		probability = probability * (shared.max - shared.min)
+	end
+	return probability
 end
 
 local function ProcessProductList(products)
@@ -104,7 +159,7 @@ local function ProcessProductList(products)
 		tproduct['type'] = product.type
 
 		amount = (product.amount == nil) and ((product.amount_max + product.amount_min)/2) or product.amount
-		amount = amount * ((product.probability == nil) and 1 or product.probability)
+		amount = amount * ProductProbability(product)
 		amount_ignored_by_productivity = (product.ignored_by_productivity == nil) and 0 or product.ignored_by_productivity
 		if amount_ignored_by_productivity > amount then amount_ignored_by_productivity = amount end
 		amount_added_by_extra_fraction = (product.extra_count_fraction == nil) and 0 or product.extra_count_fraction
@@ -184,24 +239,43 @@ local function ExportResearch()
 	etable['technologies'] = ttechnologies
 end
 
-local function CollectRecipeCraftingCategories(recipe)
+-- Ordered recipe categories (primary first), cached per recipe name.
+-- 2.0: category + additional_categories. 2.1: categories (category/additional_categories were removed).
+local recipeCategoryCache = {}
+local function RecipeCategoryList(recipe)
+	local cached = recipeCategoryCache[recipe.name]
+	if cached ~= nil then return cached end
+
+	local raw = {}
+	if has_member(recipe, 'categories') then
+		for _, cat in ipairs(recipe.categories or {}) do
+			table.insert(raw, cat)
+		end
+	else
+		table.insert(raw, recipe.category)
+		local additional = try_read(recipe, 'additional_categories')
+		if additional ~= nil then
+			for _, cat in ipairs(additional) do
+				table.insert(raw, cat)
+			end
+		end
+	end
+
 	local categories = {}
 	local seen = {}
-	local function add_category(cat)
+	for _, cat in ipairs(raw) do
 		if type(cat) == 'string' and cat ~= '' and seen[cat] == nil then
 			seen[cat] = true
 			table.insert(categories, cat)
 		end
 	end
-
-	-- category + additional_categories are what Factorio uses for has_category(); no need to scan every recipe-category prototype.
-	add_category(recipe.category)
-	if recipe.additional_categories ~= nil then
-		for _, cat in ipairs(recipe.additional_categories) do
-			add_category(cat)
-		end
-	end
+	recipeCategoryCache[recipe.name] = categories
 	return categories
+end
+
+-- These are what Factorio uses for has_category(): a machine can craft the recipe if any of them is one of its crafting categories.
+local function CollectRecipeCraftingCategories(recipe)
+	return RecipeCategoryList(recipe)
 end
 
 local function EntityCraftingCategorySet(entity)
@@ -279,12 +353,12 @@ local function ExportRecipes()
 		end
 
 		trecipe['enabled'] = recipe.enabled
-		trecipe['category'] = recipe.category
+		-- Same schema for 2.0 and 2.1: first category is 'category', the rest go to 'additional_categories'.
+		local categories = RecipeCategoryList(recipe)
+		trecipe['category'] = categories[1] or ''
 		trecipe['additional_categories'] = {}
-		if recipe.additional_categories ~= nil then
-			for _, cat in ipairs(recipe.additional_categories) do
-				table.insert(trecipe['additional_categories'], cat)
-			end
+		for i = 2, #categories do
+			table.insert(trecipe['additional_categories'], categories[i])
 		end
 		trecipe['crafting_categories'] = CollectRecipeCraftingCategories(recipe)
 		trecipe['energy'] = recipe.energy
@@ -354,6 +428,12 @@ local function ExportQuality()
 				tquality['next_probability'] = quality.next_probability
 				tquality['next'] = (quality.next ~= nil) and quality.next.name or nil
 			end
+			-- 2.1: next_probability only applies to the first quality step of a craft; every further step
+			-- (after reaching this quality) uses chain_probability. In 2.0 next_probability was used for both.
+			local chain_probability = try_read(quality, 'chain_probability')
+			if chain_probability ~= nil then
+				tquality['chain_probability'] = chain_probability
+			end
 		
 			tquality['lid'] = '$'..localindex
 			ExportLocalisedString(quality.localised_name, localindex)
@@ -381,8 +461,19 @@ local function ExportItems()
 		titem['ingredient_to_weight_coefficient'] = item.ingredient_to_weight_coefficient
 
 
-		if item.fuel_category ~= nil then
-			titem['fuel_category'] = item.fuel_category
+		-- 2.0: fuel_category (string). 2.1: fuel_categories (array, nil when empty).
+		local fuel_categories = nil
+		if has_member(item, 'fuel_categories') then
+			fuel_categories = item.fuel_categories
+		elseif item.fuel_category ~= nil then
+			fuel_categories = {item.fuel_category}
+		end
+		if fuel_categories ~= nil and fuel_categories[1] ~= nil then
+			titem['fuel_category'] = fuel_categories[1]
+			titem['fuel_categories'] = {}
+			for _, fcat in ipairs(fuel_categories) do
+				table.insert(titem['fuel_categories'], fcat)
+			end
 			titem['fuel_value'] = item.fuel_value
 			titem['fuel_emissions_multiplier'] = item.fuel_emissions_multiplier
 		end
@@ -409,7 +500,7 @@ local function ExportItems()
 				tproduct['type'] = product.type
 
 				amount = (product.amount == nil) and ((product.amount_max + product.amount_min)/2) or product.amount
-				amount = amount * ( (product.probability == nil) and 1 or product.probability)
+				amount = amount * ProductProbability(product)
 
 				tproduct['amount'] = amount
 
@@ -478,6 +569,28 @@ local function ExportModules()
 			tmodule['module_effects']['pollution'] = (module.module_effects.pollution == nil) and 0 or module.module_effects.pollution
 			tmodule['module_effects']['quality'] = (module.module_effects.quality == nil) and 0 or module.module_effects.quality
 
+			-- Effects per module quality as computed by the game (2.1: get_module_effects). Quality scaling and effect
+			-- resolution changed in 2.1 (per-module *_quality_multiplier, 0.01% resolution), so don't let Foreman guess.
+			if has_member(module, 'get_module_effects') and prototypes.quality ~= nil then
+				local qeffects = {}
+				for _, quality in pairs(prototypes.quality) do
+					local effects = try_call(module, 'get_module_effects', quality.name)
+					if effects ~= nil then
+						table.insert(qeffects, {
+							['quality'] = quality.name,
+							['consumption'] = effects.consumption or 0,
+							['speed'] = effects.speed or 0,
+							['productivity'] = effects.productivity or 0,
+							['pollution'] = effects.pollution or 0,
+							['quality_effect'] = effects.quality or 0
+						})
+					end
+				end
+				if #qeffects > 0 then
+					tmodule['q_module_effects'] = qeffects
+				end
+			end
+
 			tmodule['lid'] = '$'..localindex
 			ExportLocalisedString(module.localised_name, localindex)
 			localindex = localindex + 1
@@ -504,12 +617,15 @@ local function ExportEntities()
 			if entity.type == 'mining-drill' or entity.type == 'character' then
 				tentity['speed'] = entity.mining_speed
 			elseif entity.type == 'offshore-pump' then
-				tentity['speed'] = entity.pumping_speed
+				-- 2.1: get_pumping_speed(quality). 2.0: pumping_speed. Per tick in both.
+				tentity['speed'] = ReadWithFallback(entity, 'get_pumping_speed', 'pumping_speed')
 			elseif entity.type == 'furnace' or entity.type == 'assembling-machine' or entity.type == 'rocket-silo' then
 				tentity['q_speed'] = ProcessQualityValue(entity.get_crafting_speed, 1)
 			end
 
-			if entity.fluid_usage_per_tick ~= nil then tentity['fluid_usage_per_sec'] = entity.fluid_usage_per_tick * 60 end
+			-- 2.1: get_fluid_usage_per_tick(quality). 2.0: fluid_usage_per_tick.
+			local fluid_usage_per_tick = ReadWithFallback(entity, 'get_fluid_usage_per_tick', 'fluid_usage_per_tick')
+			if fluid_usage_per_tick ~= nil then tentity['fluid_usage_per_sec'] = fluid_usage_per_tick * 60 end
 
 			if entity.module_inventory_size ~= nil then tentity['module_inventory_size'] =  entity.module_inventory_size end
 			if entity.distribution_effectivity ~= nil then tentity['distribution_effectivity'] = entity.distribution_effectivity end
@@ -582,10 +698,18 @@ local function ExportEntities()
 				ExportBoilerFluids(entity, tentity)
 			elseif entity.type == 'generator' then
 				tentity['full_power_temperature'] = ProcessTemperature(entity.maximum_temperature)
-				tentity['max_power_output'] = entity.max_power_output * 60
+				-- 2.1: get_max_power_output(quality). 2.0: max_power_output.
+				local max_power_output = ReadWithFallback(entity, 'get_max_power_output', 'max_power_output')
+				tentity['max_power_output'] = (max_power_output or 0) * 60
 
-				tentity['minimum_temperature'] = ProcessTemperature(entity.fluidbox_prototypes[1].minimum_temperature)
-				tentity['maximum_temperature'] = ProcessTemperature(entity.fluidbox_prototypes[1].maximum_temperature)
+				-- 2.0: temperature limits on the fluid box. 2.1: removed from FluidBox, now minimum/maximum_input_temperature on the entity.
+				if has_member(entity, 'minimum_input_temperature') then
+					tentity['minimum_temperature'] = ProcessTemperature(entity.minimum_input_temperature)
+					tentity['maximum_temperature'] = ProcessTemperature(entity.maximum_input_temperature)
+				else
+					tentity['minimum_temperature'] = ProcessTemperature(entity.fluidbox_prototypes[1].minimum_temperature)
+					tentity['maximum_temperature'] = ProcessTemperature(entity.fluidbox_prototypes[1].maximum_temperature)
+				end
 				if entity.fluidbox_prototypes[1].filter ~= nil then
 					tentity['fluid_ingredient'] = entity.fluidbox_prototypes[1].filter.name
 				end
@@ -650,8 +774,15 @@ local function ExportEntities()
 				if entity.fluid_energy_source_prototype.fluid_box.filter ~= nil then
 					tentity['fuel_filter'] = entity.fluid_energy_source_prototype.fluid_box.filter.name
 				end
-				tentity['minimum_fuel_temperature'] = ProcessTemperature(entity.fluid_energy_source_prototype.fluid_box.minimum_temperature) -- nil is accepted
-				tentity['maximum_fuel_temperature'] = ProcessTemperature(entity.fluid_energy_source_prototype.fluid_box.maximum_temperature) --nil is accepted
+				-- 2.0: temperature limits on the fluid box. 2.1: minimum/maximum_input_temperature on the energy source. nil is accepted.
+				local fesp = entity.fluid_energy_source_prototype
+				if has_member(fesp, 'minimum_input_temperature') then
+					tentity['minimum_fuel_temperature'] = ProcessTemperature(fesp.minimum_input_temperature)
+					tentity['maximum_fuel_temperature'] = ProcessTemperature(fesp.maximum_input_temperature)
+				else
+					tentity['minimum_fuel_temperature'] = ProcessTemperature(fesp.fluid_box.minimum_temperature)
+					tentity['maximum_fuel_temperature'] = ProcessTemperature(fesp.fluid_box.maximum_temperature)
+				end
 
 			elseif entity.electric_energy_source_prototype then
 				tentity['fuel_type'] = 'electricity'

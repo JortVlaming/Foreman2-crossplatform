@@ -9,7 +9,12 @@ namespace Foreman {
         public const string VersionPropertyName = "foreman_export_version";
 
         /// <summary>Latest export schema version understood by this Foreman build.</summary>
-        public const int CurrentVersion = 1;
+        /// <remarks>
+        /// 1: initial versioned format.
+        /// 2: Factorio 2.1 support - optional chain_probability (qualities), q_module_effects (modules) and
+        ///    fuel_categories (items). All are optional, so version 1 exports still load (2.0 semantics).
+        /// </remarks>
+        public const int CurrentVersion = 2;
 
         public static int ReadVersion(DataCache? dc) => dc?.Version ?? 0;
 
