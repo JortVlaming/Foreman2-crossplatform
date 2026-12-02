@@ -1,17 +1,23 @@
-# Foreman 2 — native Linux port
+# Foreman 2 — cross-platform fork
 
-A native Linux build of [Foreman 2](https://github.com/DanielKote/Foreman2), the Factorio production-chain planner.
-The original is a Windows-only WinForms app. This port runs natively on X11 and Wayland (via XWayland) with no Wine.
+> **This is an unofficial fork of [DanielKote/Foreman2](https://github.com/DanielKote/Foreman2), rewritten with AI assistance (Claude) to be cross-platform.**
+> The original Foreman 2 is a Windows-only WinForms app. This fork replaces the Windows-only UI so it runs natively without Wine.
+> It is not affiliated with or endorsed by the original authors. Please report problems with this fork here, not upstream.
+
+Foreman 2 is a Factorio production-chain planner. What this fork changes:
 
 - **Core** (`src/Foreman.Core`): the original preset loading, OrTools solver, models and save format, nearly unchanged.
   Your existing `.fjson` graphs and presets load as-is, and the solver gives the same results.
-  The core keeps its original test suite (150 tests).
-- **UI** (`src/Foreman.App`): a rebuild on [Avalonia](https://avaloniaui.net/) 11.3.
+  The core keeps the original test suite plus new tests (181 tests).
+- **UI** (`src/Foreman.App`): rebuilt on [Avalonia](https://avaloniaui.net/) 11.3, a cross-platform UI toolkit.
   The graph canvas reuses the original drawing code on a small GDI-on-SkiaSharp compatibility layer, so it looks and behaves like the Windows version.
+- **Factorio 2.1 support** in the preset export mod (see below).
+
+**Platform status:** developed and tested on **Linux** (X11, and Wayland via XWayland). The code has no Windows-only dependencies left, so Windows and macOS should be possible, but they are untested and have no install script yet. Factorio install detection on macOS is not implemented.
 
 Based on upstream **v2.4.0**. Bundled presets: *Factorio 2.0 Vanilla* and *Factorio 2.0 Space Age*.
 
-## Install
+## Install (Linux)
 
 Requires the .NET 10 SDK to build. The installed app is self-contained and needs no .NET runtime.
 
