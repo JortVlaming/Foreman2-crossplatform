@@ -17,7 +17,16 @@ Foreman 2 is a Factorio production-chain planner. What this fork changes:
 
 Based on upstream **v2.4.0**. Bundled presets: *Factorio 2.0 Vanilla* and *Factorio 2.0 Space Age*.
 
-## Install (Linux)
+## Download
+
+Prebuilt packages are on the [Releases page](https://github.com/JortVlaming/Foreman2-crossplatform/releases):
+
+- **Linux x64** (`…-linux-x64.tar.gz`): extract, then run `./install.sh` (no .NET needed) or start `app/Foreman` directly.
+- **Windows x64** (`…-win-x64.zip`): experimental and untested. Extract to a writable folder (not Program Files) and run `Foreman.exe`.
+
+Releases are built by GitHub Actions (`.github/workflows/release.yml`) whenever a `v*` tag is pushed. CI (`ci.yml`) builds on Linux and Windows and runs the tests on every push.
+
+## Install from source (Linux)
 
 Requires the .NET 10 SDK to build. The installed app is self-contained and needs no .NET runtime.
 

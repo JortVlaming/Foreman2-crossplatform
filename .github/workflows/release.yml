@@ -1,0 +1,122 @@
+name: Release
+
+# Push a tag like v2.4.1 to build Linux + Windows packages and publish a GitHub release.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to (re)build a release for, e.g. v2.4.1'
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-dotnet@v5.2.0
+        with:
+          dotnet-version: '10.x'
+      - run: dotnet test tests/Foreman.Core.Tests/Foreman.Core.Tests.csproj -c Release
+
+  package:
+    needs: test
+    name: Package ${{ matrix.rid }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            rid: linux-x64
+          - os: windows-latest
+            rid: win-x64
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: actions/setup-dotnet@v5.2.0
+        with:
+          dotnet-version: '10.x'
+
+      - name: Publish (self-contained)
+        shell: bash
+        run: |
+          VERSION="${TAG#v}"
+          dotnet publish src/Foreman.App/Foreman.App.csproj -c Release -r ${{ matrix.rid }} \
+            --self-contained true -p:DebugType=none \
+            -p:Version="${VERSION%%-*}" -p:InformationalVersion="$VERSION" \
+            -o out/app
+
+      - name: Package Linux tarball
+        if: matrix.rid == 'linux-x64'
+        shell: bash
+        run: |
+          NAME="Foreman2-${TAG}-linux-x64"
+          mkdir -p "dist/$NAME"
+          cp -a out/app "dist/$NAME/app"
+          cp -a install.sh packaging README.md LICENSE.md "dist/$NAME/"
+          chmod +x "dist/$NAME/install.sh" "dist/$NAME/app/Foreman"
+          tar -C dist -czf "dist/$NAME.tar.gz" "$NAME"
+          rm -rf "dist/$NAME"
+
+      - name: Package Windows zip
+        if: matrix.rid == 'win-x64'
+        shell: pwsh
+        run: |
+          $name = "Foreman2-$env:TAG-win-x64"
+          New-Item -ItemType Directory -Force -Path "dist/$name" | Out-Null
+          Copy-Item -Recurse out/app/* "dist/$name/"
+          Copy-Item README.md, LICENSE.md "dist/$name/"
+          Compress-Archive -Path "dist/$name" -DestinationPath "dist/$name.zip"
+          Remove-Item -Recurse -Force "dist/$name"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-${{ matrix.rid }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: package-*
+          merge-multiple: true
+          path: dist
+
+      - name: Checksums
+        run: cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+
+      - name: Create or update GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cat > notes.md <<NOTES
+          Cross-platform build of Foreman 2 (AI-assisted fork of DanielKote/Foreman2).
+
+          **Linux (x64)** — tested platform. Extract and run \`./install.sh\` (no .NET needed): installs to \`~/.local/share/foreman2\` with an app-menu entry and a \`foreman2\` command. Or run \`app/Foreman\` directly.
+
+          **Windows (x64)** — experimental, not tested by the maintainer. Extract to a writable folder (not Program Files, presets and logs are stored next to the program) and run \`Foreman.exe\`.
+
+          Checksums are in \`SHA256SUMS.txt\`.
+          NOTES
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* --title "Foreman 2 $TAG" --notes-file notes.md --generate-notes
+          fi

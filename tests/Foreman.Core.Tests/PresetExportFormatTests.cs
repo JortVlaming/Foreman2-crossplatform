@@ -48,5 +48,13 @@ namespace ForemanTest {
             }
             Assert.IsFalse(shown);
         }
+
+        [TestMethod]
+        public void Version1Preset_IsNotOutdated() {
+            // Bundled presets are version 1; version 2 only added optional Factorio 2.1 fields.
+            var dc = new DataCache(true);
+            dc.GetType().GetProperty("Version")!.SetMethod!.Invoke(dc, [1]);
+            Assert.IsFalse(PresetExportFormat.IsOutdated(dc));
+        }
     }
 }

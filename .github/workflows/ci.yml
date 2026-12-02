@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [Main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build & test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v6.0.2
+
+      - uses: actions/setup-dotnet@v5.2.0
+        with:
+          dotnet-version: '10.x'
+
+      - name: Build app
+        run: dotnet build src/Foreman.App/Foreman.App.csproj -c Release
+
+      - name: Core tests
+        # Linux is the tested platform; Windows test results are informational for now.
+        continue-on-error: ${{ runner.os == 'Windows' }}
+        run: dotnet test tests/Foreman.Core.Tests/Foreman.Core.Tests.csproj -c Release

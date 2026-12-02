@@ -16,9 +16,16 @@ namespace Foreman {
         /// </remarks>
         public const int CurrentVersion = 2;
 
+        /// <summary>
+        /// Oldest export version that does not need regenerating. Version 2 only added optional fields
+        /// that matter for Factorio 2.1, so version 1 presets (including the bundled ones) are still complete.
+        /// Raise this only when an export change fixes data that older presets have wrong.
+        /// </summary>
+        public const int MinimumRecommendedVersion = 1;
+
         public static int ReadVersion(DataCache? dc) => dc?.Version ?? 0;
 
-        public static bool IsOutdated(DataCache? dc) => dc is null || dc.Version < CurrentVersion;
+        public static bool IsOutdated(DataCache? dc) => dc is null || dc.Version < MinimumRecommendedVersion;
 
         public static void ShowOutdatedWarningIfNeeded(DataCache? dc) {
             if (!IsOutdated(dc))
