@@ -10,9 +10,13 @@
         }
 
         public static NodeCopyOptionsSaveDocument? ReadNodeCopyOptions(string json) =>
-            GraphSaveJson.DeserializeNodeCopyOptions(json);
+            LooksLikeJsonObject(json) ? GraphSaveJson.DeserializeNodeCopyOptions(json) : null;
 
         public static KeyNodeClipboardSaveData? ReadKeyNodeClipboard(string json) =>
-            GraphSaveJson.DeserializeKeyNodeClipboard(json);
+            LooksLikeJsonObject(json) ? GraphSaveJson.DeserializeKeyNodeClipboard(json) : null;
+
+        /// <summary>Clipboard contents are arbitrary user text; only attempt to parse what could be a JSON object.</summary>
+        private static bool LooksLikeJsonObject(string? text) =>
+            !string.IsNullOrWhiteSpace(text) && text.TrimStart().StartsWith('{');
     }
 }

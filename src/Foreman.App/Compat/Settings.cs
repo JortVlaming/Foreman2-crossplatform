@@ -67,17 +67,42 @@ namespace Foreman.Properties {
             return s;
         }
 
+        private static readonly object saveLock = new();
+
         public void Save() {
+            lock (saveLock) {
+                SaveCore();
+            }
+        }
+
+        private void SaveCore() {
+            string? tmp = null;
             try {
                 var obj = new JsonObject();
                 foreach (var prop in typeof(Settings).GetProperties()) {
                     if (!prop.CanWrite) continue;
                     obj[prop.Name] = JsonSerializer.SerializeToNode(prop.GetValue(this), prop.PropertyType);
                 }
-                string tmp = FilePath + ".tmp";
+                tmp = FilePath + "." + Guid.NewGuid().ToString("N") + ".tmp";
                 File.WriteAllText(tmp, obj.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
-                File.Move(tmp, FilePath, overwrite: true);
-            } catch (Exception ex) { DataCaching.ErrorLogging.LogException(ex, "Failed to save settings"); }
+                for (int attempt = 1; ; attempt++) {
+                    try {
+                        File.Move(tmp, FilePath, overwrite: true);
+                        tmp = null;
+                        break;
+                    } catch (IOException) when (attempt < 5) {
+                        System.Threading.Thread.Sleep(50 * attempt);
+                    } catch (UnauthorizedAccessException) when (attempt < 5) {
+                        System.Threading.Thread.Sleep(50 * attempt);
+                    }
+                }
+            } catch (Exception ex) {
+                DataCaching.ErrorLogging.LogException(ex, "Failed to save settings");
+            } finally {
+                if (tmp is not null) {
+                    try { File.Delete(tmp); } catch (Exception) { }
+                }
+            }
         }
 
         public void Reload() { }

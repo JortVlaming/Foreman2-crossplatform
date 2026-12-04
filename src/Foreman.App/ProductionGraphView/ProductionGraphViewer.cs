@@ -408,12 +408,20 @@ namespace Foreman {
                                 Trace.Fail("Default assembler quality is not set on the graph.");
                                 break;
                             }
-                            if ((nNodeType == NewNodeType.Consumer) || (nNodeType == NewNodeType.Disconnected && assemblerOptions.Any(a => a.Fuels.Contains(itemNN)))) {
-                                controller.SetAssembler(new AssemblerQualityPair(assemblerOptions.First(a => a.Fuels.Contains(itemNN)), defAssyQuality));
+                            // The recipe doesn't use/produce the item directly, so it is linked via fuel: pick a machine burning it.
+                            // (Upstream assumed such a machine always exists and crashed otherwise, e.g. with Space Exploration.)
+                            IAssembler? fuelUser = assemblerOptions.FirstOrDefault(a => a.Fuels.Contains(itemNN));
+                            IAssembler? fuelOriginUser = itemNN.FuelOrigin is IItem fuelOrigin ? assemblerOptions.FirstOrDefault(a => a.Fuels.Contains(fuelOrigin)) : null;
+                            if (fuelUser is not null && (nNodeType == NewNodeType.Consumer || nNodeType == NewNodeType.Disconnected)) {
+                                controller.SetAssembler(new AssemblerQualityPair(fuelUser, defAssyQuality));
                                 controller.SetFuel(itemNN);
-                            } else if (nNodeType == NewNodeType.Supplier || (nNodeType == NewNodeType.Disconnected && assemblerOptions.Any(a => a.Fuels.Contains(itemNN.FuelOrigin)))) {
-                                controller.SetAssembler(new AssemblerQualityPair(assemblerOptions.First(a => a.Fuels.Contains(itemNN.FuelOrigin)), defAssyQuality));
-                                controller.SetFuel(itemNN.FuelOrigin);
+                            } else if (fuelOriginUser is not null && itemNN.FuelOrigin is IItem origin && (nNodeType == NewNodeType.Supplier || nNodeType == NewNodeType.Disconnected)) {
+                                controller.SetAssembler(new AssemblerQualityPair(fuelOriginUser, defAssyQuality));
+                                controller.SetFuel(origin);
+                            } else {
+                                ErrorLogging.LogLine(string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                                    "Recipe '{0}' added for '{1}' ({2}) but no machine for it uses that item as fuel; keeping default assembler.",
+                                    recipeDef.Name, itemNN.Name, nNodeType));
                             }
                         }
                         FinalizeNodePosition(newNodeId);
