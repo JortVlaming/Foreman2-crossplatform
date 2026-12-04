@@ -752,12 +752,16 @@ namespace Foreman {
 
             //run any pre-paint functions
             foreach (GraphElement elemnent in GetPaintingOrder())
-                elemnent.PrePaint();
+                SafeElementPaint(elemnent, "PrePaint", () => elemnent.PrePaint());
 
             //paint all elements (nodes & lines)
             int visibleElements = GetPaintingOrder().Count(e => e.Visible && e is BaseNodeElement);
-            foreach (GraphElement element in GetPaintingOrder())
-                element.Paint(graphics, FullGraph ? NodeDrawingStyle.PrintStyle : IconsOnly ? NodeDrawingStyle.IconsOnly : (visibleElements > NodeCountForSimpleView || ViewScale < 0.2) ? NodeDrawingStyle.Simple : NodeDrawingStyle.Regular); //if viewscale is 0.2, then the text, images, etc being drawn are ~1/5th the size: aka: ~6x6 pixel images, etc. Use simple draw. Also simple draw if too many objects
+            NodeDrawingStyle drawStyle = FullGraph ? NodeDrawingStyle.PrintStyle : IconsOnly ? NodeDrawingStyle.IconsOnly : (visibleElements > NodeCountForSimpleView || ViewScale < 0.2) ? NodeDrawingStyle.Simple : NodeDrawingStyle.Regular;
+            foreach (GraphElement element in GetPaintingOrder()) {
+                int state = graphics.Save();
+                SafeElementPaint(element, "Paint", () => element.Paint(graphics, drawStyle));
+                graphics.Restore(state);
+            } //if viewscale is 0.2, then the text, images, etc being drawn are ~1/5th the size: aka: ~6x6 pixel images, etc. Use simple draw. Also simple draw if too many objects
 
             if (currentDragOperation == DragOperation.DrawShape && !FullGraph && SelectionZone.Width > 0 && SelectionZone.Height > 0) {
                 drawShapePen.Width = 2 / ViewScale;
@@ -790,6 +794,24 @@ namespace Foreman {
                 //paused border
                 if (Graph != null && Graph.PauseUpdates) //graph null check is purely for design view
                     graphics.DrawRectangle(pausedBorders, 0, 0, Width - 3, Height - 3);
+            }
+        }
+
+        private readonly HashSet<string> loggedPaintErrors = [];
+
+        /// <summary>
+        /// Runs one element's paint step. A failing element is skipped (and logged once) instead of aborting the
+        /// whole frame, which previously left an empty canvas with only the grid drawn.
+        /// </summary>
+        private void SafeElementPaint(GraphElement element, string phase, Action paint) {
+            try {
+                paint();
+            } catch (Exception ex) {
+                string who = element is BaseNodeElement node
+                    ? string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0} node {1} ({2})", node.ViewModel.NodeType, node.ViewModel.Id, (node.ViewModel as IRecipeNodeViewModel)?.BaseRecipe.Recipe?.Name ?? "")
+                    : element.GetType().Name;
+                if (loggedPaintErrors.Add(who + "|" + phase + "|" + ex.GetType().Name + "|" + ex.Message))
+                    ErrorLogging.LogException(ex, "Failed to draw " + who + " during " + phase + " (element skipped)");
             }
         }
 
