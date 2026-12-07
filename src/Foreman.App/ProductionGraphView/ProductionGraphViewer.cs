@@ -159,6 +159,12 @@ namespace Foreman {
             Session.LinkViewModelRemoved += Session_LinkViewModelRemoved;
             Session.NodeValuesUpdated += (_, _) => UpdateNodeVisuals();
             Session.GraphCleared += Session_GraphCleared;
+            //completion only depends on the Completed flags + link topology: recompute lazily when either changes
+            Session.NodeViewModelAdded += (_, _) => completionDirty = true;
+            Session.NodeViewModelRemoved += (_, _) => completionDirty = true;
+            Session.LinkViewModelAdded += (_, _) => completionDirty = true;
+            Session.LinkViewModelRemoved += (_, _) => completionDirty = true;
+            Session.GraphCleared += (_, _) => completionDirty = true;
 
             Grid = new GridManager();
             ToolTipRenderer = new FloatingTooltipRenderer(this);
@@ -682,9 +688,11 @@ namespace Foreman {
 
         private HashSet<NodeId> completedNodes = [];
         private HashSet<BaseNode> completedDomainNodes = [];
+        private bool completionDirty = true;
 
         /// <summary>Recomputes which nodes count as completed (marked, or only feeding completed nodes). Cheap: O(nodes + links).</summary>
         public void UpdateCompletedNodes() {
+            completionDirty = false;
             try {
                 completedNodes = NodeCompletion.ComputeEffectivelyCompleted(Session.View);
                 completedDomainNodes = [.. completedNodes.Select(id => Session.TryGetDomainNode(id, out BaseNode? node) ? node : null).OfType<BaseNode>()];
@@ -700,12 +708,6 @@ namespace Foreman {
         public bool IsNodeHidden(NodeId id) => HideCompletedNodes && completedNodes.Contains(id);
         public bool IsLinkCompleted(INodeLinkViewModel link) => completedNodes.Contains(link.SupplierId) || completedNodes.Contains(link.ConsumerId);
         public bool IsLinkHidden(INodeLinkViewModel link) => HideCompletedNodes && IsLinkCompleted(link);
-
-        private bool IsElementCompleted(GraphElement element) => element switch {
-            BaseNodeElement node => IsNodeCompleted(node.ViewModel.Id),
-            LinkElement link => IsLinkCompleted(link.ViewModel),
-            _ => false
-        };
 
         public void SetNodesCompleted(IEnumerable<BaseNodeElement> nodes, bool completed) {
             foreach (BaseNodeElement node in nodes.ToList())
@@ -723,15 +725,14 @@ namespace Foreman {
             Invalidate();
         }
 
-        //greyscale + mostly transparent: keeps finished production readable but clearly 'out of the way'
-        private static readonly SkiaSharp.SKPaint completedLayerPaint = new() {
-            ColorFilter = SkiaSharp.SKColorFilter.CreateColorMatrix([
-                0.30f, 0.59f, 0.11f, 0, 0,
-                0.30f, 0.59f, 0.11f, 0, 0,
-                0.30f, 0.59f, 0.11f, 0, 0,
-                0,     0,     0,     0.35f, 0
-            ])
-        };
+        /// <summary>Graph-space area covered by a node and its visible sub-elements (item tabs, error notice).</summary>
+        private static Rectangle GetNodeDrawArea(BaseNodeElement node) {
+            Rectangle area = new(node.LocalToGraph(new Point(-node.Width / 2, -node.Height / 2)), node.Size);
+            foreach (GraphElement sub in node.SubElements)
+                if (sub.Visible)
+                    area = Rectangle.Union(area, new Rectangle(sub.LocalToGraph(new Point(-sub.Width / 2, -sub.Height / 2)), sub.Size));
+            return area;
+        }
 
         protected IEnumerable<GraphElement> GetPaintingOrder() {
             foreach (AnnotationElement element in annotationElements)
@@ -767,7 +768,8 @@ namespace Foreman {
         }
 
         public new void Paint(Graphics graphics, bool FullGraph = false) {
-            UpdateCompletedNodes();
+            if (completionDirty)
+                UpdateCompletedNodes();
 
             //update visibility of all elements
             if (FullGraph) {
@@ -818,12 +820,17 @@ namespace Foreman {
             //paint all elements (nodes & lines)
             int visibleElements = GetPaintingOrder().Count(e => e.Visible && e is BaseNodeElement);
             NodeDrawingStyle drawStyle = FullGraph ? NodeDrawingStyle.PrintStyle : IconsOnly ? NodeDrawingStyle.IconsOnly : (visibleElements > NodeCountForSimpleView || ViewScale < 0.2) ? NodeDrawingStyle.Simple : NodeDrawingStyle.Regular;
+            //completed elements are faded without offscreen layers (those cost a full-canvas blend per frame and made the view laggy):
+            //links get a mostly transparent pen, nodes get a translucent wash of the background colour drawn over them.
+            using var completedWash = new SolidBrush(Color.FromArgb(185, BackColor));
             foreach (GraphElement element in GetPaintingOrder()) {
+                if (element is BaseLinkElement link)
+                    link.Dimmed = link is LinkElement le && IsLinkCompleted(le.ViewModel);
                 int state = graphics.Save();
-                if (element.Visible && IsElementCompleted(element)) //hidden mode already made these invisible
-                    graphics.Canvas.SaveLayer(completedLayerPaint);
                 SafeElementPaint(element, "Paint", () => element.Paint(graphics, drawStyle));
                 graphics.Restore(state);
+                if (element.Visible && element is BaseNodeElement node && IsNodeCompleted(node.ViewModel.Id))
+                    graphics.FillRectangle(completedWash, GetNodeDrawArea(node));
             } //if viewscale is 0.2, then the text, images, etc being drawn are ~1/5th the size: aka: ~6x6 pixel images, etc. Use simple draw. Also simple draw if too many objects
 
             if (currentDragOperation == DragOperation.DrawShape && !FullGraph && SelectionZone.Width > 0 && SelectionZone.Height > 0) {

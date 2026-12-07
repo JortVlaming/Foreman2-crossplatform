@@ -22,6 +22,8 @@ namespace Foreman.ProductionGraphView.Elements {
                                                                                                                                 //private Point pointMidA, pointMidAPull, pointMidB, pointMidBPull; //for the U and N shape links
 
         public float LinkWidth { get; set; }
+        /// <summary>Drawn faded (link to/from a completed node).</summary>
+        public bool Dimmed { get; set; }
 
         public Rectangle CalculatedBounds { get; private set; }
 
@@ -179,7 +181,8 @@ namespace Foreman.ProductionGraphView.Elements {
             iconOnlyDraw = (style == NodeDrawingStyle.IconsOnly);
             UpdateCurve();
 
-            using var pen = new Pen(Item.Item.AverageColor, LinkWidth) { EndCap = LineCap.Round, StartCap = LineCap.Round };
+            Color linkColor = Dimmed ? Color.FromArgb(55, Item.Item.AverageColor) : Item.Item.AverageColor;
+            using var pen = new Pen(linkColor, LinkWidth) { EndCap = LineCap.Round, StartCap = LineCap.Round };
             if (graphViewer.ArrowsOnLinks && !graphViewer.DynamicLinkWidth && !iconOnlyDraw)
                 pen.CustomEndCap = arrowCap;
 
