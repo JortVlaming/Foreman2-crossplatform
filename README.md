@@ -69,6 +69,7 @@ cd tests/Foreman.Core.Tests && dotnet test
 
 ## Notes / differences from the Windows build
 
+- **Completed nodes** (fork-only feature): right-click a node → *Mark as completed* to track what you have already built. The node, its links and every upstream node that only feeds completed nodes are greyed out. To hide them instead, turn on *Settings → Hide completed nodes*. Right-click empty space → *Unmark all completed nodes* resets. The flag is stored in the `.fjson` as an optional `Completed` key, which upstream Foreman ignores.
 - Dark mode switches the whole UI to Avalonia's dark theme, not just the colour swap used on Windows.
 - Developer aid: `FOREMAN_AUTOSHOT="/abs/out.png;20000"` renders the window to a PNG after the delay and exits. `FOREMAN_DEBUG_ACTION=<name>` runs a registered debug action first. See `PORTING.md`.
 
