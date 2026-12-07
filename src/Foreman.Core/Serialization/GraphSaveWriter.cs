@@ -99,7 +99,8 @@ namespace Foreman.Serialization {
                 node.RateType,
                 node.RateType == RateType.Manual ? node.DesiredSetValue : null,
                 node.NodeDirection,
-                node.KeyNode ? node.KeyNodeTitle : null);
+                node.KeyNode ? node.KeyNodeTitle : null,
+                node.Completed);
 
             return node switch {
                 RecipeNode rnode => WriteRecipeNode(baseFields, rnode),
@@ -110,6 +111,7 @@ namespace Foreman.Serialization {
                     DesiredSetValue = baseFields.DesiredSetValue,
                     Direction = baseFields.Direction,
                     KeyNodeTitle = baseFields.KeyNodeTitle,
+                    Completed = baseFields.Completed,
                     PlantProcessId = pnode.BasePlantProcess.PlantID,
                     QualityName = pnode.Seed.Quality?.Name ?? "QualityError"
                 },
@@ -120,6 +122,7 @@ namespace Foreman.Serialization {
                     DesiredSetValue = baseFields.DesiredSetValue,
                     Direction = baseFields.Direction,
                     KeyNodeTitle = baseFields.KeyNodeTitle,
+                    Completed = baseFields.Completed,
                     ItemName = cnode.ConsumedItem.Item?.Name ?? "ItemNameError",
                     QualityName = cnode.ConsumedItem.Quality?.Name ?? "QualityError"
                 },
@@ -130,6 +133,7 @@ namespace Foreman.Serialization {
                     DesiredSetValue = baseFields.DesiredSetValue,
                     Direction = baseFields.Direction,
                     KeyNodeTitle = baseFields.KeyNodeTitle,
+                    Completed = baseFields.Completed,
                     ItemName = snode.SuppliedItem.Item?.Name ?? "ItemNameError",
                     QualityName = snode.SuppliedItem.Quality?.Name ?? "QualityError",
                     DesiredRatePerSec = snode.RateType == RateType.Manual ? snode.DesiredRatePerSec : null
@@ -141,6 +145,7 @@ namespace Foreman.Serialization {
                     DesiredSetValue = baseFields.DesiredSetValue,
                     Direction = baseFields.Direction,
                     KeyNodeTitle = baseFields.KeyNodeTitle,
+                    Completed = baseFields.Completed,
                     ItemName = passnode.PassthroughItem.Item?.Name ?? "ItemNameError",
                     QualityName = passnode.PassthroughItem.Quality?.Name ?? "QualityError",
                     DesiredRatePerSec = passnode.RateType == RateType.Manual ? passnode.DesiredRatePerSec : null,
@@ -153,6 +158,7 @@ namespace Foreman.Serialization {
                     DesiredSetValue = baseFields.DesiredSetValue,
                     Direction = baseFields.Direction,
                     KeyNodeTitle = baseFields.KeyNodeTitle,
+                    Completed = baseFields.Completed,
                     InputItemName = spoilnode.InputItem.Item?.Name ?? "ItemNameError",
                     OutputItemName = spoilnode.OutputItem.Item?.Name ?? "ItemNameError",
                     QualityName = spoilnode.InputItem.Quality?.Name ?? "QualityError"
@@ -172,6 +178,7 @@ namespace Foreman.Serialization {
                 DesiredSetValue = baseFields.DesiredSetValue,
                 Direction = baseFields.Direction,
                 KeyNodeTitle = baseFields.KeyNodeTitle,
+                    Completed = baseFields.Completed,
                 RecipeId = rnode.BaseRecipe.Recipe?.RecipeID ?? 0,
                 RecipeQualityName = rnode.BaseRecipe.Quality?.Name ?? "normal",
                 NeighbourCount = rnode.NeighbourCount,
@@ -209,6 +216,7 @@ namespace Foreman.Serialization {
             RateType RateType,
             double? DesiredSetValue,
             NodeDirection Direction,
-            string? KeyNodeTitle);
+            string? KeyNodeTitle,
+            bool Completed);
     }
 }

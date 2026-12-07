@@ -182,6 +182,7 @@ namespace Foreman.Serialization {
                     DesiredSetValue = wire.DesiredSetValue,
                     Direction = direction,
                     KeyNodeTitle = keyNode,
+                    Completed = wire.Completed,
                     ItemName = wire.Item ?? "ItemNameError",
                     QualityName = wire.BaseQuality ?? "QualityError"
                 },
@@ -192,6 +193,7 @@ namespace Foreman.Serialization {
                     DesiredSetValue = wire.DesiredSetValue,
                     Direction = direction,
                     KeyNodeTitle = keyNode,
+                    Completed = wire.Completed,
                     ItemName = wire.Item ?? "ItemNameError",
                     QualityName = wire.BaseQuality ?? "QualityError",
                     DesiredRatePerSec = wire.DesiredRate
@@ -203,6 +205,7 @@ namespace Foreman.Serialization {
                     DesiredSetValue = wire.DesiredSetValue,
                     Direction = direction,
                     KeyNodeTitle = keyNode,
+                    Completed = wire.Completed,
                     ItemName = wire.Item ?? "ItemNameError",
                     QualityName = wire.BaseQuality ?? "QualityError",
                     DesiredRatePerSec = wire.DesiredRate,
@@ -215,6 +218,7 @@ namespace Foreman.Serialization {
                     DesiredSetValue = wire.DesiredSetValue,
                     Direction = direction,
                     KeyNodeTitle = keyNode,
+                    Completed = wire.Completed,
                     InputItemName = wire.InputItem ?? "ItemNameError",
                     OutputItemName = wire.OutputItem ?? "ItemNameError",
                     QualityName = wire.BaseQuality ?? "QualityError"
@@ -226,6 +230,7 @@ namespace Foreman.Serialization {
                     DesiredSetValue = wire.DesiredSetValue,
                     Direction = direction,
                     KeyNodeTitle = keyNode,
+                    Completed = wire.Completed,
                     PlantProcessId = wire.PlantProcessID,
                     QualityName = wire.BaseQuality ?? "QualityError"
                 },
@@ -236,6 +241,7 @@ namespace Foreman.Serialization {
                     DesiredSetValue = wire.DesiredSetValue,
                     Direction = direction,
                     KeyNodeTitle = keyNode,
+                    Completed = wire.Completed,
                     RecipeId = wire.RecipeID,
                     RecipeQualityName = wire.RecipeQuality ?? "normal",
                     NeighbourCount = wire.Neighbours,
@@ -269,6 +275,7 @@ namespace Foreman.Serialization {
                 wire.DesiredSetValue = node.DesiredSetValue;
             if (node.KeyNodeTitle is not null)
                 wire.KeyNode = node.KeyNodeTitle;
+            wire.Completed = node.Completed;
 
             switch (node) {
                 case RecipeNodeSaveData recipe:

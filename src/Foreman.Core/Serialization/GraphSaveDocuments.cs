@@ -23,6 +23,8 @@ namespace Foreman.Serialization {
         public double? DesiredSetValue { get; init; }
         public required NodeDirection Direction { get; init; }
         public string? KeyNodeTitle { get; init; }
+        /// <summary>User marked this node as built/completed (UI progress tracking only; no solver effect).</summary>
+        public bool Completed { get; init; }
         public abstract NodeType NodeType { get; }
     }
 

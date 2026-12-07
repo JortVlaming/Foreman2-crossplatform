@@ -65,6 +65,7 @@ namespace Foreman {
         private readonly NumericUpDown NodeCountForSimpleViewInput = IntInput(0, 2000, 25);
         private readonly NumericUpDown IconsSizeInput = IntInput(8, 256, 1);
         private readonly CheckBox ArrowsOnLinksCheckBox = new() { Content = "Draw arrows to show direction on link lines (non-dynamic link-width)" };
+        private readonly CheckBox HideCompletedNodesCheckBox = new() { Content = "Hide completed nodes (instead of greying them out)" };
         private readonly CheckBox DynamicLWCheckBox = new() { Content = "Dynamic link-width" };
         private readonly CheckBox AbbreviateSciPackCheckBox = new() { Content = "Abbreviate science packs" };
         private readonly CheckBox ShowNodeRecipeCheckBox = new() { Content = "Show recipe tool tip" };
@@ -138,6 +139,7 @@ namespace Foreman {
             RecipeEditPanelPositionLockCheckBox.IsChecked = Options.LockedRecipeEditPanelPosition;
             FlagOUSupplyNodesCheckBox.IsChecked = Options.FlagOUSuppliedNodes;
             FlagDarkModeCheckBox.IsChecked = Options.FlagDarkMode;
+            HideCompletedNodesCheckBox.IsChecked = Options.HideCompletedNodes;
 
             ErrorArrowsCheckBox.IsChecked = Options.ShowErrorArrows;
             WarningArrowsCheckBox.IsChecked = Options.ShowWarningArrows;
@@ -358,7 +360,7 @@ namespace Foreman {
             panel.Children.Add(GroupBox("Graph Options", graphTable));
 
             // Node Graphics
-            var nodeTable = new Grid { ColumnDefinitions = new ColumnDefinitions("260,Auto,Auto,Auto,*"), RowDefinitions = new RowDefinitions(string.Join(",", Enumerable.Repeat("Auto", 11))) };
+            var nodeTable = new Grid { ColumnDefinitions = new ColumnDefinitions("260,Auto,Auto,Auto,*"), RowDefinitions = new RowDefinitions(string.Join(",", Enumerable.Repeat("Auto", 12))) };
             nodeTable.Children.Add(Cell(new TextBlock { Text = "Level of detail:" }, 0, 0));
             nodeTable.Children.Add(Cell(LowLodRadioButton, 0, 1));
             nodeTable.Children.Add(Cell(MediumLodRadioButton, 0, 2));
@@ -375,6 +377,7 @@ namespace Foreman {
             nodeTable.Children.Add(Cell(RecipeEditPanelPositionLockCheckBox, 8, 0, 5));
             nodeTable.Children.Add(Cell(FlagOUSupplyNodesCheckBox, 9, 0, 5));
             nodeTable.Children.Add(Cell(FlagDarkModeCheckBox, 10, 0, 5));
+            nodeTable.Children.Add(Cell(HideCompletedNodesCheckBox, 11, 0, 5));
             panel.Children.Add(GroupBox("Node Graphics:", nodeTable));
 
             // Guide arrows
@@ -612,6 +615,7 @@ namespace Foreman {
             Options.RoundAssemblerCount = RoundAssemblerCountCheckBox.IsChecked == true;
             Options.LockedRecipeEditPanelPosition = RecipeEditPanelPositionLockCheckBox.IsChecked == true;
             Options.FlagOUSuppliedNodes = FlagOUSupplyNodesCheckBox.IsChecked == true;
+            Options.HideCompletedNodes = HideCompletedNodesCheckBox.IsChecked == true;
 
             Options.ShowErrorArrows = ErrorArrowsCheckBox.IsChecked == true;
             Options.ShowWarningArrows = WarningArrowsCheckBox.IsChecked == true;

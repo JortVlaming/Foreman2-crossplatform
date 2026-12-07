@@ -31,6 +31,7 @@ namespace Foreman.Graph {
         public NodeDirection NodeDirection => Node.NodeDirection;
         public bool KeyNode => Node.KeyNode;
         public string KeyNodeTitle => Node.KeyNodeTitle;
+        public bool Completed => Node.Completed;
         public RateType RateType => Node.RateType;
         public NodeState State => Node.State;
         public IEnumerable<ItemQualityPair> Inputs => Node.Inputs;
@@ -82,6 +83,7 @@ namespace Foreman.Graph {
             RaisePropertyChanged(nameof(RateType));
             RaisePropertyChanged(nameof(KeyNode));
             RaisePropertyChanged(nameof(KeyNodeTitle));
+            RaisePropertyChanged(nameof(Completed));
             RefreshLinkViewModels();
             NodeStateChanged?.Invoke(this, EventArgs.Empty);
         }
