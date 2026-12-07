@@ -109,6 +109,8 @@ namespace Foreman.Serialization {
         public double? DesiredSetValue { get; set; }
         public int Direction { get; set; }
         public string? KeyNode { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public bool Completed { get; set; }
         public string? Item { get; set; }
         public string? BaseQuality { get; set; }
         public double? DesiredRate { get; set; }

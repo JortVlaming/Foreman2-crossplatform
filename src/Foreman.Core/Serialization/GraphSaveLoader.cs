@@ -123,6 +123,7 @@ namespace Foreman.Serialization {
                 newNode.KeyNode = true;
                 newNode.KeyNodeTitle = nodeData.KeyNodeTitle;
             }
+            newNode.Completed = nodeData.Completed;
 
             return newNode;
         }

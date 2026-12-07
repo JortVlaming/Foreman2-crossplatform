@@ -39,6 +39,18 @@ namespace Foreman {
             }
         }
 
+        private bool completed;
+        /// <summary>User-set "already built" marker. Purely visual progress tracking; it does not affect the solver.</summary>
+        public bool Completed {
+            get => completed;
+            set {
+                if (completed == value)
+                    return;
+                completed = value;
+                OnNodeStateChanged();
+            }
+        }
+
         public Point Location { get; set; }
 
         private RateType rateType;
@@ -149,6 +161,8 @@ namespace Foreman {
 
         public void SetKeyNode(bool keyNode) { MyNode.KeyNode = keyNode; MyNode.KeyNodeTitle = keyNode ? MyNode.NodeID.ToString(DisplayCulture.Format) : ""; }
         public void SetKeyNodeTitle(string title) { if (MyNode.KeyNode) MyNode.KeyNodeTitle = title; }
+
+        public void SetCompleted(bool completed) { MyNode.Completed = completed; }
 
         public void SetLocation(Point location) { if (MyNode.Location != location) MyNode.Location = location; }
 

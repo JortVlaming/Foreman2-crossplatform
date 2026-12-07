@@ -29,6 +29,7 @@ namespace Foreman.Graph {
         NodeDirection NodeDirection { get; }
         bool KeyNode { get; }
         string KeyNodeTitle { get; }
+        bool Completed { get; }
         RateType RateType { get; }
         NodeState State { get; }
         IEnumerable<ItemQualityPair> Inputs { get; }
@@ -136,6 +137,7 @@ namespace Foreman.Graph {
         void DeleteLink(LinkId id);
         void SetLocation(NodeId id, Point location);
         void SetDirection(NodeId id, NodeDirection direction);
+        void SetCompleted(NodeId id, bool completed);
         BaseNodeController? RequestNodeController(NodeId id);
     }
 

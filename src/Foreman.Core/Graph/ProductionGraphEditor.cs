@@ -57,6 +57,9 @@ namespace Foreman.Graph {
         public void SetDirection(NodeId id, NodeDirection direction) =>
             RequestNodeController(id)?.SetDirection(direction);
 
+        public void SetCompleted(NodeId id, bool completed) =>
+            RequestNodeController(id)?.SetCompleted(completed);
+
         public BaseNodeController? RequestNodeController(NodeId id) {
             return !_registry.TryGetNode(id, out BaseNode? node) || node is null ? null : _graph.RequestNodeController(node);
         }
