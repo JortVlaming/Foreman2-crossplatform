@@ -69,7 +69,7 @@ namespace ForemanTest.Graph {
         }
 
         [TestMethod]
-        public void Cycle_Terminates_AndStaysUncompletedWhenItAlsoFeedsItself() {
+        public void Cycle_FeedingOnlyCompletedNodes_IsCompleted() {
             var (session, ctx) = NewSession();
             ItemQualityPair iron = ctx.Item("iron");
             NodeId p1 = session.Editor.CreatePassthroughNode(iron, new Point(0, 0));
@@ -80,7 +80,38 @@ namespace ForemanTest.Graph {
             session.Editor.CreateLink(p2, c, iron);
 
             session.Editor.SetCompleted(c, true);
-            CollectionAssert.AreEquivalent(new[] { c }, NodeCompletion.ComputeEffectivelyCompleted(session.View).ToArray());
+            CollectionAssert.AreEquivalent(new[] { p1, p2, c }, NodeCompletion.ComputeEffectivelyCompleted(session.View).ToArray());
+        }
+
+        [TestMethod]
+        public void SelfLoop_IsCompletedWhenItsOtherOutputsAre() {
+            var (session, ctx) = NewSession();
+            ItemQualityPair iron = ctx.Item("iron");
+            NodeId p = session.Editor.CreatePassthroughNode(iron, new Point(0, 0));
+            NodeId c = session.Editor.CreateConsumerNode(iron, new Point(0, 100));
+            session.Editor.CreateLink(p, p, iron);
+            session.Editor.CreateLink(p, c, iron);
+
+            Assert.IsEmpty(NodeCompletion.ComputeEffectivelyCompleted(session.View));
+            session.Editor.SetCompleted(c, true);
+            CollectionAssert.AreEquivalent(new[] { p, c }, NodeCompletion.ComputeEffectivelyCompleted(session.View).ToArray());
+        }
+
+        [TestMethod]
+        public void Cycle_ThatAlsoFeedsUnfinishedNode_IsNotCompleted() {
+            var (session, ctx) = NewSession();
+            ItemQualityPair iron = ctx.Item("iron");
+            NodeId p1 = session.Editor.CreatePassthroughNode(iron, new Point(0, 0));
+            NodeId p2 = session.Editor.CreatePassthroughNode(iron, new Point(0, 100));
+            NodeId done = session.Editor.CreateConsumerNode(iron, new Point(0, 200));
+            NodeId open = session.Editor.CreateConsumerNode(iron, new Point(100, 0));
+            session.Editor.CreateLink(p1, p2, iron);
+            session.Editor.CreateLink(p2, p1, iron);
+            session.Editor.CreateLink(p2, done, iron);
+            session.Editor.CreateLink(p1, open, iron);
+
+            session.Editor.SetCompleted(done, true);
+            CollectionAssert.AreEquivalent(new[] { done }, NodeCompletion.ComputeEffectivelyCompleted(session.View).ToArray());
         }
 
         [TestMethod]
