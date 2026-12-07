@@ -171,6 +171,8 @@ namespace Foreman.ProductionGraphView.Elements {
 
         public override void UpdateVisibility(Rectangle graphZone, int xborder = 0, int yborder = 0) {
             base.UpdateVisibility(graphZone, xborder, yborder + 30); //account for the vertical item boxes
+            if (Visible && graphViewer.IsNodeHidden(ViewModel.Id))
+                Visible = false;
         }
 
         public override bool ContainsPoint(Point graphPoint) {
@@ -299,6 +301,28 @@ namespace Foreman.ProductionGraphView.Elements {
                             RightClickMenu.Close();
                             graphViewer.FlipSelectedNodes();
                         })));
+                }
+
+                RightClickMenu.Items.Add(new ToolStripSeparator());
+                bool completed = ViewModel.Completed;
+                RightClickMenu.Items.Add(new ToolStripMenuItem(completed ? "Unmark as completed" : "Mark as completed", null,
+                    new EventHandler((o, e) => {
+                        RightClickMenu.Close();
+                        graphViewer.SetNodesCompleted([this], !completed);
+                    })));
+                if (graphViewer.SelectedNodes.Count > 1 && graphViewer.SelectedNodes.Contains(this)) {
+                    RightClickMenu.Items.Add(new ToolStripMenuItem("Mark selected nodes as completed", null,
+                        new EventHandler((o, e) => {
+                            RightClickMenu.Close();
+                            graphViewer.SetNodesCompleted(graphViewer.SelectedNodes, true);
+                        })));
+                    if (graphViewer.SelectedNodes.Any(n => n.ViewModel.Completed)) {
+                        RightClickMenu.Items.Add(new ToolStripMenuItem("Unmark selected nodes", null,
+                            new EventHandler((o, e) => {
+                                RightClickMenu.Close();
+                                graphViewer.SetNodesCompleted(graphViewer.SelectedNodes, false);
+                            })));
+                    }
                 }
 
                 if (graphViewer.SelectedNodes.Count > 0) {

@@ -54,6 +54,10 @@ namespace Foreman {
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool SmartNodeDirection { get; set; }
 
+        /// <summary>If true, completed nodes (and the nodes/links that only feed them) are hidden instead of greyed out.</summary>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool HideCompletedNodes { get; set; }
+
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public DataCache? DCache { get; set; }
         public ProductionGraph Graph { get; private set; }
@@ -674,6 +678,61 @@ namespace Foreman {
 
         //----------------------------------------------Paint functions
 
+        //----------------------------------------------Completed nodes
+
+        private HashSet<NodeId> completedNodes = [];
+        private HashSet<BaseNode> completedDomainNodes = [];
+
+        /// <summary>Recomputes which nodes count as completed (marked, or only feeding completed nodes). Cheap: O(nodes + links).</summary>
+        public void UpdateCompletedNodes() {
+            try {
+                completedNodes = NodeCompletion.ComputeEffectivelyCompleted(Session.View);
+                completedDomainNodes = [.. completedNodes.Select(id => Session.TryGetDomainNode(id, out BaseNode? node) ? node : null).OfType<BaseNode>()];
+            } catch (Exception ex) {
+                ErrorLogging.LogException(ex, "Failed to compute completed nodes");
+                completedNodes = [];
+                completedDomainNodes = [];
+            }
+        }
+
+        public bool IsNodeCompleted(NodeId id) => completedNodes.Contains(id);
+        public bool IsNodeCompleted(BaseNode node) => completedDomainNodes.Contains(node);
+        public bool IsNodeHidden(NodeId id) => HideCompletedNodes && completedNodes.Contains(id);
+        public bool IsLinkCompleted(INodeLinkViewModel link) => completedNodes.Contains(link.SupplierId) || completedNodes.Contains(link.ConsumerId);
+        public bool IsLinkHidden(INodeLinkViewModel link) => HideCompletedNodes && IsLinkCompleted(link);
+
+        private bool IsElementCompleted(GraphElement element) => element switch {
+            BaseNodeElement node => IsNodeCompleted(node.ViewModel.Id),
+            LinkElement link => IsLinkCompleted(link.ViewModel),
+            _ => false
+        };
+
+        public void SetNodesCompleted(IEnumerable<BaseNodeElement> nodes, bool completed) {
+            foreach (BaseNodeElement node in nodes.ToList())
+                Session.Editor.SetCompleted(node.ViewModel.Id, completed);
+            UpdateCompletedNodes();
+            if (completed && HideCompletedNodes) //dont leave invisible nodes selected (they could be moved / deleted by accident)
+                SetSelection(selectedNodes.Where(n => !IsNodeHidden(n.ViewModel.Id)).ToList());
+            Invalidate();
+        }
+
+        public void ClearAllCompleted() {
+            foreach (INodeViewModel node in Session.View.Nodes.Where(n => n.Completed).ToList())
+                Session.Editor.SetCompleted(node.Id, false);
+            UpdateCompletedNodes();
+            Invalidate();
+        }
+
+        //greyscale + mostly transparent: keeps finished production readable but clearly 'out of the way'
+        private static readonly SkiaSharp.SKPaint completedLayerPaint = new() {
+            ColorFilter = SkiaSharp.SKColorFilter.CreateColorMatrix([
+                0.30f, 0.59f, 0.11f, 0, 0,
+                0.30f, 0.59f, 0.11f, 0, 0,
+                0.30f, 0.59f, 0.11f, 0, 0,
+                0,     0,     0,     0.35f, 0
+            ])
+        };
+
         protected IEnumerable<GraphElement> GetPaintingOrder() {
             foreach (AnnotationElement element in annotationElements)
                 yield return element;
@@ -708,6 +767,8 @@ namespace Foreman {
         }
 
         public new void Paint(Graphics graphics, bool FullGraph = false) {
+            UpdateCompletedNodes();
+
             //update visibility of all elements
             if (FullGraph) {
                 foreach (GraphElement element in GetPaintingOrder())
@@ -759,6 +820,8 @@ namespace Foreman {
             NodeDrawingStyle drawStyle = FullGraph ? NodeDrawingStyle.PrintStyle : IconsOnly ? NodeDrawingStyle.IconsOnly : (visibleElements > NodeCountForSimpleView || ViewScale < 0.2) ? NodeDrawingStyle.Simple : NodeDrawingStyle.Regular;
             foreach (GraphElement element in GetPaintingOrder()) {
                 int state = graphics.Save();
+                if (element.Visible && IsElementCompleted(element)) //hidden mode already made these invisible
+                    graphics.Canvas.SaveLayer(completedLayerPaint);
                 SafeElementPaint(element, "Paint", () => element.Paint(graphics, drawStyle));
                 graphics.Restore(state);
             } //if viewscale is 0.2, then the text, images, etc being drawn are ~1/5th the size: aka: ~6x6 pixel images, etc. Use simple draw. Also simple draw if too many objects
@@ -971,6 +1034,15 @@ namespace Foreman {
                             new EventHandler((o, ee) => {
                                 AddNewNode(screenPoint, new ItemQualityPair(/*"adding disconnected recipe"*/), ScreenToGraph(e.Location), NewNodeType.Disconnected);
                             })));
+                        int completedCount = Session.View.Nodes.Count(n => n.Completed);
+                        if (completedCount > 0) {
+                            rightClickMenu.Items.Add(new ToolStripSeparator());
+                            rightClickMenu.Items.Add(new ToolStripMenuItem(string.Format(DisplayCulture.Format, "Unmark all completed nodes ({0})", completedCount), null,
+                                new EventHandler((o, ee) => {
+                                    rightClickMenu.Close();
+                                    ClearAllCompleted();
+                                })));
+                        }
                         Annotation_AppendContextMenuItems(graph_location);
                         rightClickMenu.Show(this, e.Location);
                     } else if (currentDragOperation != DragOperation.Selection)
@@ -1099,7 +1171,7 @@ namespace Foreman {
                 case DragOperation.Selection:
                     SelectionZone = new Rectangle(Math.Min(SelectionZoneOriginPoint.X, graph_location.X), Math.Min(SelectionZoneOriginPoint.Y, graph_location.Y), Math.Abs(SelectionZoneOriginPoint.X - graph_location.X), Math.Abs(SelectionZoneOriginPoint.Y - graph_location.Y));
                     currentSelectionNodes.Clear();
-                    currentSelectionNodes.UnionWith(nodeElements.Where(element => element.IntersectsWithZone(SelectionZone, -20, -20)));
+                    currentSelectionNodes.UnionWith(nodeElements.Where(element => !IsNodeHidden(element.ViewModel.Id) && element.IntersectsWithZone(SelectionZone, -20, -20)));
                     UpdateSelection();
                     UpdateAnnotationLassoPreview();
 

@@ -31,6 +31,12 @@ namespace Foreman.ProductionGraphView.Elements {
             UpdateCurve();
         }
 
+        public override void UpdateVisibility(Rectangle graphZone, int xborder, int yborder) {
+            base.UpdateVisibility(graphZone, xborder, yborder);
+            if (Visible && graphViewer.IsLinkHidden(ViewModel))
+                Visible = false;
+        }
+
         protected override Tuple<Point, Point> GetCurveEndpoints() {
             return SupplierElement is null || ConsumerElement is null || SupplierTab is null || ConsumerTab is null
                 ? throw new InvalidOperationException("Link element is missing a connected node or item tab.")

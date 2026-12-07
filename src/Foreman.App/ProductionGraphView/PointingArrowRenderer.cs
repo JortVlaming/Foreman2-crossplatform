@@ -24,16 +24,16 @@ namespace Foreman.ProductionGraphView {
 
         public void Paint(Graphics graphics, ProductionGraph graph) {
             if (ShowErrorArrows)
-                foreach (Point errorPoint in graph.Nodes.Where(node => node.State == NodeState.Error).Select(node => Viewer.GraphToScreen(node.Location)))
+                foreach (Point errorPoint in graph.Nodes.Where(node => !Viewer.IsNodeCompleted(node) && (node.State == NodeState.Error)).Select(node => Viewer.GraphToScreen(node.Location)))
                     DrawArrow(graphics, errorPoint, ErrorArrowPen);
             if (ShowWarningArrows)
-                foreach (Point warningPoint in graph.Nodes.Where(node => node.State == NodeState.Warning).Select(node => Viewer.GraphToScreen(node.Location)))
+                foreach (Point warningPoint in graph.Nodes.Where(node => !Viewer.IsNodeCompleted(node) && (node.State == NodeState.Warning)).Select(node => Viewer.GraphToScreen(node.Location)))
                     DrawArrow(graphics, warningPoint, WarningArrowPen);
             if (ShowDisconnectedArrows)
-                foreach (Point errorPoint in graph.Nodes.Where(node => node.State == NodeState.MissingLink).Select(node => Viewer.GraphToScreen(node.Location)))
+                foreach (Point errorPoint in graph.Nodes.Where(node => !Viewer.IsNodeCompleted(node) && (node.State == NodeState.MissingLink)).Select(node => Viewer.GraphToScreen(node.Location)))
                     DrawArrow(graphics, errorPoint, DisconnectedArrowPen);
             if (ShowOUNodeArrows)
-                foreach (Point errorPoint in graph.Nodes.Where(node => node.IsOverproducing() || node.ManualRateNotMet()).Select(node => Viewer.GraphToScreen(node.Location)))
+                foreach (Point errorPoint in graph.Nodes.Where(node => !Viewer.IsNodeCompleted(node) && (node.IsOverproducing() || node.ManualRateNotMet())).Select(node => Viewer.GraphToScreen(node.Location)))
                     DrawArrow(graphics, errorPoint, OUNodeArrowPen);
         }
 
