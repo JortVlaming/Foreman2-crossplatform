@@ -24,6 +24,7 @@ namespace Foreman {
             public bool LockedRecipeEditPanelPosition { get; set; }
             public bool FlagOUSuppliedNodes { get; set; }
             public bool FlagDarkMode { get; set; }
+            public bool HideCompletedNodes { get; set; }
             public bool ShowErrorArrows { get; set; }
             public bool ShowWarningArrows { get; set; }
             public bool ShowDisconnectedArrows { get; set; }

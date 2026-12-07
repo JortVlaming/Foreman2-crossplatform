@@ -40,6 +40,7 @@ namespace Foreman.Properties {
         public int IconsSize { get; set; } = 24;
         public bool SimplePassthroughNodes { get; set; } = false;
         public bool ArrowsOnLinks { get; set; } = false;
+        public bool HideCompletedNodes { get; set; } = false;
         public bool SmartNodeDirection { get; set; } = true;
         public bool FlagDarkMode { get; set; } = false;
         public bool UpgradeRequired { get; set; } = true;

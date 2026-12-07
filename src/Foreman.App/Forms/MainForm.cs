@@ -190,6 +190,7 @@ namespace Foreman {
             GraphViewer.Graph.EnableExtraProductivityForNonMiners = Properties.Settings.Default.EnableExtraProductivityForNonMiners;
             GraphViewer.NodeCountForSimpleView = Properties.Settings.Default.NodeCountForSimpleView;
             GraphViewer.FlagOUSuppliedNodes = Properties.Settings.Default.FlagOUSuppliedNodes;
+            GraphViewer.HideCompletedNodes = Properties.Settings.Default.HideCompletedNodes;
             GraphViewer.ArrowRenderer.ShowErrorArrows = Properties.Settings.Default.ShowErrorArrows;
             GraphViewer.ArrowRenderer.ShowWarningArrows = Properties.Settings.Default.ShowWarningArrows;
             GraphViewer.ArrowRenderer.ShowDisconnectedArrows = Properties.Settings.Default.ShowDisconnectedArrows;
@@ -413,6 +414,7 @@ namespace Foreman {
             options.ShowRecipeToolTip = GraphViewer.ShowRecipeToolTip;
             options.LockedRecipeEditPanelPosition = GraphViewer.LockedRecipeEditPanelPosition;
             options.FlagOUSuppliedNodes = GraphViewer.FlagOUSuppliedNodes;
+            options.HideCompletedNodes = GraphViewer.HideCompletedNodes;
             options.FlagDarkMode = Properties.Settings.Default.FlagDarkMode;
             options.DefaultAssemblerStyle = GraphViewer.Graph.AssemblerSelector.DefaultSelectionStyle;
             options.DefaultModuleStyle = GraphViewer.Graph.ModuleSelector.DefaultSelectionStyle;
@@ -489,6 +491,8 @@ namespace Foreman {
             Properties.Settings.Default.LockedRecipeEditorPosition = options.LockedRecipeEditPanelPosition;
             GraphViewer.FlagOUSuppliedNodes = options.FlagOUSuppliedNodes;
             Properties.Settings.Default.FlagOUSuppliedNodes = options.FlagOUSuppliedNodes;
+            GraphViewer.HideCompletedNodes = options.HideCompletedNodes;
+            Properties.Settings.Default.HideCompletedNodes = options.HideCompletedNodes;
 
             if (Properties.Settings.Default.FlagDarkMode != options.FlagDarkMode) {
                 if (options.FlagDarkMode) SetDarkMode(); else SetLightMode();
